@@ -114,3 +114,17 @@ export function carsJsonLd(cars, pageUrl) {
     })),
   };
 }
+
+/** The small "in stock" card that sits in the home page hero */
+export function heroCarHTML(car, base = 'cars/') {
+  const photo = car.photos?.[0];
+  return `<a href="${base}?car=${encodeURIComponent(car.slug)}" data-car="${esc(car.slug)}" class="hero-car" data-hero-car>
+      <span class="hero-car-img"><img src="${esc(img(photo, 320, 240))}" width="160" height="120" alt="" decoding="async"></span>
+      <span class="min-w-0 flex-1">
+        <span class="flex items-center gap-2 text-[14px] font-semibold text-blue"><span class="hero-car-dot"></span>In stock now</span>
+        <span class="mt-1 block truncate text-[1.05rem] font-semibold leading-snug">${esc(car.title)}</span>
+        <span class="mt-0.5 block text-[15px] text-ink-soft tnum">${esc(money(car.price))}${car.finance ? ' · Finance available' : ''}</span>
+      </span>
+      <span class="car-go shrink-0">${ARROW}</span>
+    </a>`;
+}

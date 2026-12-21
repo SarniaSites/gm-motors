@@ -39,8 +39,21 @@ onScroll();
 
 /* Reveal on scroll (once) */
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
-export function watchReveals(root = document) { $$('[data-reveal]:not(.is-in)', root).forEach((el) => io.observe(el)); }
+export function watchReveals(root = document) { $$('[data-reveal]:not(.is-in), [data-lines]:not(.is-in), [data-reveal-img]:not(.is-in)', root).forEach((el) => io.observe(el)); }
 watchReveals();
+
+/* Numbers count up once, when they come into view */
+const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  cio.unobserve(e.target);
+  const el = e.target, to = Number(el.dataset.countTo), fmt = (n) => n.toLocaleString('en-GB');
+  if (reduce) return;
+  const t0 = performance.now(), dur = to > 100 ? 1600 : 1100;
+  const tick = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); };
+  el.textContent = '0';
+  requestAnimationFrame(tick);
+}), { threshold: 0.6 });
+$$('[data-count-to]').forEach((el) => cio.observe(el));
 
 /* Rails: arrows, progress, mouse drag */
 export function setupRail(name) {
@@ -113,6 +126,11 @@ $$('[data-day]').forEach((row) => { if (row.dataset.day === String(day) || (row.
 $$('[data-open-now]').forEach((el) => {
   el.querySelector('span').style.background = isOpen ? '#16A34A' : '#9CA3AF';
   el.querySelector('span + span').textContent = isOpen ? 'Open now' : 'Closed now';
+  el.hidden = false;
+});
+$$('[data-status-chip]').forEach((el) => {
+  el.classList.toggle('is-open', !!isOpen);
+  el.querySelector('span + span').textContent = isOpen ? `Open now until ${todays[2].split(' to ')[1]}` : todays && mins < todays[0] ? 'Opens today at 9am' : day === 6 || day === 0 ? 'Closed, open Monday 9am' : 'Closed, open tomorrow 9am';
   el.hidden = false;
 });
 $$('[data-today]').forEach((el) => {

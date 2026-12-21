@@ -45,6 +45,8 @@ Black and white with a blue accent, square-cornered buttons.
 | navy | `#262B4C` | The blue of their van and sign |
 | blue | `#2E3BB2` | Accent: kickers, ticks, numbers, finance, focus (light `#9BA4FF` on dark) |
 
+The diamond from their logo is the recurring graphic: kicker markers, the marquee separators, numbered tiles, and the big outlined mark that draws itself in the hero, the navy band and the footer.
+
 Font: **Mona Sans** (variable, headings set slightly wide at 108%). The logo was not redrawn: it is their own vector logo from gmmotors.gg.
 
 ## Cars and Sanity
@@ -65,7 +67,7 @@ Font: **Mona Sans** (variable, headings set slightly wide at 108%). The logo was
 
 ## Checks
 
-`tools/type-check.py` passes on every page at 390, 768 and 1440. `tools/slop-lint.mjs` has no fails on home, valeting, about or cars. It flags the servicing page (the "what we fix" photos plus the recent-jobs photo rail), the parts page (photo strip plus the three order steps on phones) and the contact page (the Facebook link is on the contact page itself). Those are photo galleries and a contact link, so they stay.
+`tools/type-check.py` passes on every page at 390, 768 and 1440. `tools/slop-lint.mjs` has no fails on valeting, about or cars. On home it counts the three stats in the navy band as a second card grid (it's a stat row). It flags the servicing page (the "what we fix" photos plus the recent-jobs photo rail), the parts page (photo strip plus the three order steps on phones) and the contact page (the Facebook link is on the contact page itself). Those are photo galleries and a contact link, so they stay.
 
 ## Going live — checklist
 
