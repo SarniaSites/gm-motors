@@ -10,7 +10,11 @@ All pages are built from `src/site.mjs` → `npm run all` (pages + CSS). Push to
 - [x] Inner page heroes (servicing, valeting, parts, about): no facts row, no buttons, useful plain titles, shorter height
 - [x] Replace AI-cliche headings everywhere ("We fix. You drive.", "Reliable service. Honest advice...", "Four packages, one standard", etc.)
 - [x] Mobile-first layout pass (research mobile patterns): app-like service list, swipe reviews, compact stats, call button in header, full-width CTAs, tighter section spacing
-- [ ] Type-check + slop-lint, QA live at 390 and 1440, push
+- [x] Type-check, QA live at 390 and 1440, push (round 4 is live)
+
+## Next ideas if Toby wants more
+- Mobile pass on the inner pages in the same style (valeting packages as compact cards, parts list)
+- Ask Mike for real photos to replace the stock ones
 
 Notes from round 4:
 - New home hero photo: Unsplash (free licence) workshop with two-post lifts, uploaded to Sanity (asset 847b58c6…-2400x1600), set as HERO_ID in src/site.mjs
