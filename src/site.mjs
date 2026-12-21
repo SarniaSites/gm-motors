@@ -123,7 +123,7 @@ function header(r, active, solid = false) {
 }
 
 function footer(r, bar = ['Cars in stock', `${r}cars/`], cta = true) {
-  return `<footer class="on-dark relative overflow-hidden bg-coal pb-24 pt-16 text-white lg:pb-10">
+  return `<footer class="on-dark relative overflow-hidden bg-coal pb-24 pt-16 text-white xl:pb-10">
     {{GHOST:footer-ghost}}
     <div class="wrap relative">
       ${cta ? `<div class="mb-14 flex flex-wrap items-end justify-between gap-8 border-b border-white/10 pb-14">
