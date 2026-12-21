@@ -1,0 +1,12 @@
+{
+  "name": "GM Motors",
+  "short_name": "GM Motors",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#04051C",
+  "background_color": "#04051C",
+  "display": "browser",
+  "start_url": "../"
+}

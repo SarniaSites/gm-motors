@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sarniasites.github.io/gm-motors/sitemap.xml
