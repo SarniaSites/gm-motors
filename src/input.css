@@ -265,3 +265,13 @@
 .rail-jobs { align-items: end; }
 .rail-jobs > .job:nth-child(even) { aspect-ratio: 1 / 1; }
 .rail-jobs > .job:nth-child(3n) { aspect-ratio: 3 / 4; }
+
+/* Desktop hero: the photo bleeds in from the right and fades into navy, so the headline sits on clean navy
+   and the whole car stays visible. Phones keep the full-bleed crop. */
+@media (min-width: 1024px) {
+  .hero { background: radial-gradient(120% 90% at 0% 100%, #0B0E45 0%, #04051C 60%); }
+  .hero-media { left: 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+  .hero-media img { object-position: 55% 60%; }
+  .hero::before { background: linear-gradient(180deg, rgba(4,5,28,.6) 0%, rgba(4,5,28,0) 22%, rgba(4,5,28,0) 62%, rgba(4,5,28,.85) 100%); }
+  .hero-mark { left: -7vw; right: auto; top: 54%; width: min(54vw, 720px); opacity: .32; }
+}
