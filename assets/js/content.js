@@ -1,9 +1,10 @@
 // Editable page content from Sanity (prices, valet packages, reviews, About text).
 // Shared by the build (pre-renders it into the HTML) and the browser (swaps in the latest version on load).
-import { SANITY } from './render.js?v=9';
+import { SANITY } from './render.js?v=10';
 
 export const CMS_QUERY = `{
-  "settings": *[_id == "siteSettings"][0]{servicePrice, serviceNote, serviceIncludes, partsList, mikeQuote, aboutHeading, aboutText, sponsorshipText},
+  "settings": *[_id == "siteSettings"][0]{partsList, mikeQuote, aboutHeading, aboutText, sponsorshipText},
+  "servicing": *[_id == "servicing"][0]{price, priceNote, includes, advice, repairsIntro, "repairs": repairs[]{title, text}, alsoLine},
   "valets": *[_type == "valetPackage"] | order(order asc){name, price, description, includesFrom, items},
   "reviews": *[_type == "review"] | order(order asc){name, quote, featured}
 }`;
@@ -16,12 +17,16 @@ const money = (n) => (n == null || n === '' ? '' : `£${Number(n).toLocaleString
 /** Single text values, by key */
 export function texts(c) {
   const s = c.settings || {};
+  const sv = c.servicing || {};
   const prices = (c.valets || []).map((v) => v.price).filter((p) => p != null);
   return {
-    servicePrice: money(s.servicePrice),
+    servicePrice: money(sv.price),
+    serviceNote: sv.priceNote || '',
+    serviceAdvice: sv.advice || '',
+    repairsIntro: sv.repairsIntro || '',
+    alsoLine: sv.alsoLine || '',
     valetFrom: prices.length ? money(Math.min(...prices)) : '',
     valetCount: { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six' }[(c.valets || []).length] || String((c.valets || []).length),
-    serviceNote: s.serviceNote || '',
     mikeQuote: s.mikeQuote || '',
     aboutHeading: s.aboutHeading || '',
     sponsorshipText: s.sponsorshipText || '',
@@ -34,7 +39,14 @@ export const LISTS = {
   partsList: (x) => `<li class="tick border-b border-line py-3.5">${esc(x)}</li>`,
   aboutText: (x) => `<p>${esc(x)}</p>`,
 };
-export const list = (c, key) => ((c.settings || {})[key] || []).map(LISTS[key]).join('');
+const SOURCE = { serviceIncludes: ['servicing', 'includes'] };
+export const listItems = (c, key) => { const [doc, field] = SOURCE[key] || ['settings', key]; return (c[doc] || {})[field] || []; };
+export const list = (c, key) => listItems(c, key).map(LISTS[key]).join('');
+
+/** "What we fix" cards. imgs = photo per card, in order */
+export function repairsHTML(repairs = [], imgs = []) {
+  return repairs.map((x, i) => `<article class="${i === 0 ? 'col-span-2' : ''}" data-reveal style="--d:${(i % 4) * 0.05}s"><div data-reveal-img data-repair-img class="overflow-hidden rounded-[6px] ${i === 0 ? '[&>img]:aspect-[4/3] lg:[&>img]:aspect-[2/1.02]' : ''}">${imgs[i % imgs.length] || ''}</div><h3 class="h3 mt-4 ${i === 0 ? '' : '!text-[1.05rem] sm:!text-[1.15rem]'}">${esc(x.title)}</h3><p class="mt-2 text-[15px] leading-relaxed text-ink-soft sm:text-[15.5px]">${esc(x.text)}</p></article>`).join('\n          ');
+}
 
 /** Valet packages. imgs = the photo for each row, in order (they repeat if there are more packages than photos) */
 export function valetsHTML(valets = [], imgs = []) {

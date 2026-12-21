@@ -1,26 +1,140 @@
 {
-  "settings": {
-    "servicePrice": 129,
-    "serviceNote": "Price may vary depending on vehicle.",
-    "serviceIncludes": ["Oil and filter change", "Full vehicle health check at the same time", "Cars and vans covered", "Full and major servicing packages too"],
-    "partsList": ["Brake discs and pads", "Oil, air and fuel filters", "Air bags", "ABS sensors", "Control arms", "Engine mounts", "Thermostats", "Mirrors and door handles", "Bulbs and work lamps", "Ratchet straps and tie-downs", "Gear selectors and foot valves", "Door sliders and spring locks", "Under-chassis ladders", "Electric window switches"],
-    "mikeQuote": "Our aim is simple: reliable service, honest advice and great results for every customer.",
-    "aboutHeading": "What GM Motors does",
-    "aboutText": [
-      "We sell quality used cars, each prepared in our own workshop before it goes on sale. The same workshop services and repairs everything from a little Fiat 500 to a Land Rover Discovery, and vans, trucks and motorhomes too, with over 20 years of experience behind it.",
-      "We've spent over 7 years in the valeting industry, and every valet can come to you. And through our friends at 3G Truck & Trailer Parts, we can get hold of over 25,000 commercial vehicle parts."
-    ],
-    "sponsorshipText": "We sponsor a local racer through the season, and we sponsor our own race, the GM Motors Grand Prix, at the Lions Club of Guernsey Donkey Derby, with all the money raised going to the Lions' work in the community."
-  },
-  "valets": [
-    { "name": "Maintenance", "price": 45, "description": "Our most basic package, for anyone looking for a quick and cost-effective deep clean.", "includesFrom": null, "items": ["Wheels cleaned", "Bodywork hand washed", "Tyre walls cleaned", "Wheel arches flushed", "Door shuts and sills flushed", "Grills, badges, filler cap area and window sills"] },
-    { "name": "Bronze", "price": 45, "description": "An affordable deep clean, inside and out.", "includesFrom": "Everything in Maintenance, plus", "items": ["Bodywork washed using snow foam", "Wheels dried and tyres dressed", "Interior surfaces cleaned", "Interior dusted and thoroughly vacuumed", "Floor mats thoroughly cleaned", "Interior glass cleaned", "Professional air freshener and deodoriser"] },
-    { "name": "Silver", "price": 90, "description": "For vehicles that need a more extensive interior deep clean.", "includesFrom": "Everything in Bronze, plus", "items": ["All leather areas thoroughly cleaned", "Fabric seats thoroughly cleaned", "Interior plastic surfaces dressed"] },
-    { "name": "Gold", "price": 190, "description": "A complete inside and out valet for a vehicle that needs extra attention on both the interior and exterior.", "includesFrom": "Everything in Silver, plus", "items": ["Two-stage chemical decontamination", "Carpets thoroughly cleaned", "All exterior plastic trims dressed"] }
+ "settings": {
+  "partsList": [
+   "Brake discs and pads",
+   "Oil, air and fuel filters",
+   "Air bags",
+   "ABS sensors",
+   "Control arms",
+   "Engine mounts",
+   "Thermostats",
+   "Mirrors and door handles",
+   "Bulbs and work lamps",
+   "Ratchet straps and tie-downs",
+   "Gear selectors and foot valves",
+   "Door sliders and spring locks",
+   "Under-chassis ladders",
+   "Electric window switches"
   ],
-  "reviews": [
-    { "name": "Julie O", "featured": true, "quote": "I am so impressed with GM Motors, excellent service and the most honest garage I've ever dealt with. I wanted to trade my car in for a cheaper one. Mike went above and beyond to find me a suitable car and made sure it was fully serviced before we did the switch." },
-    { "name": "Wendy B", "featured": false, "quote": "Myself and my daughter bought another car from GM Motors today. Mike, you went above and beyond to help us out, from a full service to having the car in tip top condition before collection. I would highly recommend GM Motors to anyone looking for an excellent second hand vehicle and excellent service." },
-    { "name": null, "featured": false, "quote": "Brilliant service, I couldn't be more pleased with my vehicle!" }
-  ]
+  "mikeQuote": "Our aim is simple: reliable service, honest advice and great results for every customer.",
+  "aboutHeading": "What GM Motors does",
+  "aboutText": [
+   "We sell quality used cars, each prepared in our own workshop before it goes on sale. The same workshop services and repairs everything from a little Fiat 500 to a Land Rover Discovery, and vans, trucks and motorhomes too, with over 20 years of experience behind it.",
+   "We've spent over 7 years in the valeting industry, and every valet can come to you. And through our friends at 3G Truck & Trailer Parts, we can get hold of over 25,000 commercial vehicle parts."
+  ],
+  "sponsorshipText": "We sponsor a local racer through the season, and we sponsor our own race, the GM Motors Grand Prix, at the Lions Club of Guernsey Donkey Derby, with all the money raised going to the Lions' work in the community."
+ },
+ "valets": [
+  {
+   "name": "Maintenance",
+   "price": 45,
+   "description": "Our most basic package, for anyone looking for a quick and cost-effective deep clean.",
+   "includesFrom": null,
+   "items": [
+    "Wheels cleaned",
+    "Bodywork hand washed",
+    "Tyre walls cleaned",
+    "Wheel arches flushed",
+    "Door shuts and sills flushed",
+    "Grills, badges, filler cap area and window sills"
+   ]
+  },
+  {
+   "name": "Bronze",
+   "price": 45,
+   "description": "An affordable deep clean, inside and out.",
+   "includesFrom": "Everything in Maintenance, plus",
+   "items": [
+    "Bodywork washed using snow foam",
+    "Wheels dried and tyres dressed",
+    "Interior surfaces cleaned",
+    "Interior dusted and thoroughly vacuumed",
+    "Floor mats thoroughly cleaned",
+    "Interior glass cleaned",
+    "Professional air freshener and deodoriser"
+   ]
+  },
+  {
+   "name": "Silver",
+   "price": 90,
+   "description": "For vehicles that need a more extensive interior deep clean.",
+   "includesFrom": "Everything in Bronze, plus",
+   "items": [
+    "All leather areas thoroughly cleaned",
+    "Fabric seats thoroughly cleaned",
+    "Interior plastic surfaces dressed"
+   ]
+  },
+  {
+   "name": "Gold",
+   "price": 190,
+   "description": "A complete inside and out valet for a vehicle that needs extra attention on both the interior and exterior.",
+   "includesFrom": "Everything in Silver, plus",
+   "items": [
+    "Two-stage chemical decontamination",
+    "Carpets thoroughly cleaned",
+    "All exterior plastic trims dressed"
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "name": "Julie O",
+   "featured": true,
+   "quote": "I am so impressed with GM Motors, excellent service and the most honest garage I've ever dealt with. I wanted to trade my car in for a cheaper one. Mike went above and beyond to find me a suitable car and made sure it was fully serviced before we did the switch."
+  },
+  {
+   "name": "Wendy B",
+   "featured": false,
+   "quote": "Myself and my daughter bought another car from GM Motors today. Mike, you went above and beyond to help us out, from a full service to having the car in tip top condition before collection. I would highly recommend GM Motors to anyone looking for an excellent second hand vehicle and excellent service."
+  },
+  {
+   "name": null,
+   "featured": false,
+   "quote": "Brilliant service, I couldn't be more pleased with my vehicle!"
+  }
+ ],
+ "servicing": {
+  "price": 129,
+  "priceNote": "Price may vary depending on vehicle.",
+  "includes": [
+   "Oil and filter change",
+   "Full vehicle health check at the same time",
+   "Cars and vans covered",
+   "Full and major servicing packages too"
+  ],
+  "advice": "We recommend changing your oil and filter at least once a year, or as your manufacturer's service schedule says. Clean oil is one of the most important things for protecting your engine.",
+  "repairsIntro": "From a warning light or a strange noise to a vehicle that won't start. Same-day service is often available.",
+  "repairs": [
+   {
+    "title": "Engine faults and diagnostics",
+    "text": "Warning lights, limp mode, non-starts and knocks traced and fixed. Call-outs available, and we do health checks before you travel."
+   },
+   {
+    "title": "Brakes",
+    "text": "Discs, pads and shoes, brake pipes and hoses."
+   },
+   {
+    "title": "Clutches and gearboxes",
+    "text": "Clutches, dual mass flywheels, gearbox seals and rebuilds."
+   },
+   {
+    "title": "Suspension and steering",
+    "text": "Wheel bearings, arms and links, and uprated rear axles for the Fiat 500, Abarth 500 and Ford Ka."
+   },
+   {
+    "title": "Timing belts and chains",
+    "text": "Timing belts, water pumps, chains and guides."
+   },
+   {
+    "title": "Welding and corrosion",
+    "text": "Rusted sections cut out, new panels welded in and the underside undersealed."
+   },
+   {
+    "title": "Exhausts, emissions and DPF",
+    "text": "Exhaust repairs, emissions faults and DPF issues."
+   }
+  ],
+  "alsoLine": "Also: batteries and electrical repairs, oil leaks, head gaskets, starter motors, roadworthy prep and small fabrication jobs."
+ }
 }

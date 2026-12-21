@@ -1,10 +1,10 @@
-import { texts, list, valetsHTML, reviewsHTML } from '../assets/js/content.js';
+import { texts, list, valetsHTML, reviewsHTML, repairsHTML } from '../assets/js/content.js';
 // GM Motors: every page of the site, as small template functions.
 // `npm run pages` turns this into plain HTML files (index.html, cars/index.html, servicing/index.html …).
 // The output is committed, so the site needs no build step to host, and small text edits can be made in the HTML.
 
 export const SITE = 'https://sarniasites.github.io/gm-motors/';
-export const V = '9'; // bump to refresh cached CSS/JS
+export const V = '10'; // bump to refresh cached CSS/JS
 const PHONE = '07781 129999', TEL = 'tel:+447781129999', EMAIL = 'info@gmmotors.gg';
 const FB = 'https://www.facebook.com/profile.php?id=100063549273335';
 const FORM = 'https://formsubmit.co/toby1@greggs.org'; // drafts post to the studio; switch to Mike's email at go-live
@@ -403,7 +403,7 @@ pages.push({ path: 'servicing/', active: 'servicing/', render: (r) => `${head({ 
           <p class="mt-5 text-[clamp(3rem,2rem+3vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] [font-stretch:110%]" data-reveal><span class="mb-2 block text-lg font-medium tracking-normal text-ink-soft [font-stretch:100%]">Servicing from</span>${tx('servicePrice')}</p>
           <p class="mt-4 text-[15px] text-ink-faint" data-reveal>${tx('serviceNote')}</p>
           <ul class="mt-8 space-y-3 text-[17px]" data-reveal style="--d:.06s" data-cms-list="serviceIncludes">${list(C, 'serviceIncludes')}</ul>
-          <p class="mt-8 max-w-[34rem] text-ink-soft" data-reveal>We recommend changing your oil and filter at least once a year, or as your manufacturer's service schedule says. Clean oil is one of the most important things for protecting your engine.</p>
+          <p class="mt-8 max-w-[34rem] text-ink-soft" data-reveal>${tx('serviceAdvice')}</p>
           <div class="mt-8 flex flex-wrap gap-3" data-reveal><a href="#book" class="btn btn-dark">Book a service ${ARR}</a></div>
         </div>
         <div class="overflow-hidden rounded-[6px]" data-reveal-img>${stock('oil', { ratio: 4 / 5, fx: 0.6, sizes: '(min-width: 1024px) 50vw, 100vw', cls: 'aspect-[4/5] w-full object-cover' })}</div>
@@ -412,19 +412,19 @@ pages.push({ path: 'servicing/', active: 'servicing/', render: (r) => `${head({ 
 
     <section class="section bg-mist">
       <div class="wrap">
-        ${sectionHead({ kicker: 'Repairs', title: 'What we fix', text: 'From a warning light or a strange noise to a vehicle that won\'t start. Same-day service is often available.' })}
-        <div class="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
-          ${[
-            [local(r, 'engine', 'Tuned engine bay of a modified Abarth', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Engine faults and diagnostics', 'Warning lights, limp mode, non-starts and knocks traced and fixed. Call-outs available, and we do health checks before you travel.'],
-            [local(r, 'brakes', 'Worn brake discs removed from a car', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Brakes', 'Discs, pads and shoes, brake pipes and hoses.'],
-            [local(r, 'clutch', 'A worn clutch on the bench', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Clutches and gearboxes', 'Clutches, dual mass flywheels, gearbox seals and rebuilds.'],
-            [local(r, 'rear-axle', 'New uprated rear axle next to the old one', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Suspension and steering', 'Wheel bearings, arms and links, and uprated rear axles for the Fiat 500, Abarth 500 and Ford Ka.'],
-            [local(r, 'timing', 'Worn timing chain guides', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Timing belts and chains', 'Timing belts, water pumps, chains and guides.'],
-            [local(r, 'panel', 'A rusted panel next to its new replacement', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Welding and corrosion', 'Rusted sections cut out, new panels welded in and the underside undersealed.'],
-            [stock('under', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Exhausts, emissions and DPF', 'Exhaust repairs, emissions faults and DPF issues.'],
-          ].map(([img, t, d], i) => `<article class="${i === 0 ? 'col-span-2' : ''}" data-reveal style="--d:${(i % 4) * 0.05}s"><div data-reveal-img class="overflow-hidden rounded-[6px] ${i === 0 ? '[&>img]:aspect-[4/3] lg:[&>img]:aspect-[2/1.02]' : ''}">${img}</div><h3 class="h3 mt-4 ${i === 0 ? '' : '!text-[1.05rem] sm:!text-[1.15rem]'}">${t}</h3><p class="mt-2 text-[15px] leading-relaxed text-ink-soft sm:text-[15.5px]">${d}</p></article>`).join('\n          ')}
+        ${sectionHead({ kicker: 'Repairs', title: 'What we fix', text: tx('repairsIntro') })}
+        <div class="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4" data-cms="repairs">
+          ${repairsHTML(C.servicing.repairs, [
+            local(r, 'engine', 'Tuned engine bay of a modified Abarth', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }),
+            local(r, 'brakes', 'Worn brake discs removed from a car', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }),
+            local(r, 'clutch', 'A worn clutch on the bench', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }),
+            local(r, 'rear-axle', 'New uprated rear axle next to the old one', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }),
+            local(r, 'timing', 'Worn timing chain guides', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }),
+            local(r, 'panel', 'A rusted panel next to its new replacement', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }),
+            stock('under', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }),
+          ])}
         </div>
-        <p class="mt-12 border-t border-line pt-6 text-ink-soft" data-reveal>Also: batteries and electrical repairs, oil leaks, head gaskets, starter motors, roadworthy prep and small fabrication jobs.</p>
+        <p class="mt-12 border-t border-line pt-6 text-ink-soft" data-reveal>${tx('alsoLine')}</p>
       </div>
     </section>
 

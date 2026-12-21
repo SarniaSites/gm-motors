@@ -3,7 +3,7 @@
 //   npm run pages -- --fetch fetch the latest cars from Sanity first (on Cloudflare Pages)
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import sharp from 'sharp';
-import { liveUrl, sortCars, cardHTML, carsJsonLd, heroCarHTML } from '../assets/js/render.js';
+import { liveUrl, sortCars, cardHTML, carsJsonLd } from '../assets/js/render.js';
 
 // Image sizes, so every <img> gets an accurate srcset, width and height
 const IMG = {};
@@ -35,7 +35,6 @@ const markD = (await readFile('images/brand/mark.svg', 'utf8')).match(/ d="([^"]
 const safeJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const between = (html, name, content) => html.replace(new RegExp(`(<!--cars:${name}:start-->)[\\s\\S]*?(<!--cars:${name}:end-->)`), `$1\n${content}\n$2`);
 const forSale = sortCars(data.cars).filter((c) => c.status !== 'sold');
-const heroCar = forSale.find((c) => c.slug === data.settings?.heroCar && c.status === 'available') || forSale.find((c) => c.status === 'available');
 const featured = forSale.filter((c) => c.featured !== false).slice(0, 8);
 const jsonld = {
   '@context': 'https://schema.org', '@type': ['AutoDealer', 'AutoRepair'], name: 'GM Motors', url: SITE,
@@ -56,7 +55,6 @@ for (const p of pages) {
     .replace(/\{\{LOGO:([^}]+)\}\}/g, (_, cls) => `<svg class="${cls}" viewBox="0 0 212 38" fill="currentColor" role="img" aria-label="GM Motors">${logo}</svg>`)
     .replace(/\{\{MARK:([^}]+)\}\}/g, (_, cls) => `<svg class="${cls}" viewBox="0 0 38 38" fill="currentColor" aria-hidden="true"><path d="${markD}"/></svg>`)
     .replace(/\{\{GHOST:([^}]+)\}\}/g, (_, cls) => `<svg class="ghost ${cls}" viewBox="-1 -1 40 40" fill="none" aria-hidden="true" data-reveal><path d="${markD}" pathLength="1" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`)
-    .replace('{{HEROCAR}}', heroCar ? heroCarHTML(heroCar, 'cars/') : '')
     .replace('{{JSONLD}}', `<script type="application/ld+json">${safeJson(jsonld)}</script>`)
     .replace('{{SNAPSHOT}}', `<script type="application/json" id="cars-data">${safeJson(data)}</script>`);
   if (p.path === '') {

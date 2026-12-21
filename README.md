@@ -64,7 +64,8 @@ Font: **Mona Sans** (variable, headings set slightly wide at 108%). The logo was
 - **Cars**: stock, photos, prices, specs (as before)
 - **Valet package**: one per package. Name, "from" price, description, the line above the list ("Everything in Bronze, plus"), what's included, and the order. The "Four packages from £45" lines on the site update from these automatically.
 - **Review**: one per review. Tick "Show as the big blue review" for the one to feature.
-- **Website settings**: servicing "from" price, its note and what a service includes, the parts list, Mike's quote (home and About), the About heading and paragraphs, and the sponsorship text.
+- **Servicing page**: the "from" price (also used on the home page), its note, what a service includes, the paragraph under it, the "What we fix" intro, cards (photos stay in order) and the line under them.
+- **Website settings**: the parts list, Mike's quote (home and About), the About heading and paragraphs, and the sponsorship text.
 
 How it updates: the HTML is pre-rendered from `data/content.json` (and `data/cars.json`), and `assets/js/cms.js` fetches the latest published content from Sanity on every page load and swaps it in, so edits show straight away on GitHub Pages. On Cloudflare Pages, `npm run cars` re-fetches both files at build time so the HTML is fresh for Google too. The shared templates are in `assets/js/content.js`.
 

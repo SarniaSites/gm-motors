@@ -5,8 +5,6 @@ export const SANITY = { projectId: 'mmat5c91', dataset: 'production', apiVersion
 
 export const QUERY = `{
   "settings": *[_id == "siteSettings"][0]{
-    "hero": heroPhoto{alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height},
-    "heroCar": heroCar->slug.current,
     notice
   },
   "cars": *[_type == "car" && defined(slug.current) && count(photos) > 0] | order(_createdAt desc){
