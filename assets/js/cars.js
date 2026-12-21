@@ -1,6 +1,6 @@
 // GM Motors: car stock (from Sanity), the stock page filters and the car sheet (pop-up)
-import { liveUrl, sortCars, cardHTML, img, srcset, money, miles, esc, statusLabel } from './render.js';
-import { setupRail, watchReveals } from './main.js';
+import { liveUrl, sortCars, cardHTML, img, srcset, money, miles, esc, statusLabel } from './render.js?v=3';
+import { setupRail, watchReveals } from './main.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -195,9 +195,9 @@ function sheetHTML(c) {
   const n = () => `style="--i:${i++}"`;
   return `
   <div class="sheet-gallery lg:flex lg:flex-col lg:bg-navy-950">
-    <div class="relative aspect-[4/3] lg:shrink-0">
+    <div class="relative aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:flex-1">
       <div class="gal-track" data-gal tabindex="0" aria-label="Photos of the ${esc(c.title)}">
-        ${photos.map((p, k) => `<figure><img src="${esc(img(p, 1400, 1050))}" srcset="${esc(srcset(p, 4 / 3, [640, 960, 1400, 1800]))}" sizes="(min-width:1024px) 60vw, 100vw" width="1400" height="1050" alt="${esc(p.alt || c.title)}" ${k ? 'loading="lazy"' : ''} style="background:url('${p.lqip || ''}') center/cover"></figure>`).join('')}
+        ${photos.map((p, k) => `<figure style="background-image:linear-gradient(rgba(4,5,28,.5),rgba(4,5,28,.5)),url('${p.lqip || ''}');background-size:cover;background-position:center"><img src="${esc(img(p, 1600))}" srcset="${esc(srcset(p, 0, [640, 960, 1400, 1800]))}" sizes="(min-width:1024px) 60vw, 100vw" width="${p.w || 1600}" height="${p.h || 1200}" alt="${esc(p.alt || c.title)}" ${k ? 'loading="lazy"' : ''}></figure>`).join('')}
       </div>
       ${photos.length > 1 ? `
       <button type="button" class="gal-nav absolute left-3 top-1/2 -translate-y-1/2" data-gal-prev aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -206,7 +206,7 @@ function sheetHTML(c) {
       ` : ''}
       ${label ? `<span class="car-badge !left-4 !top-4" data-status="${esc(c.status)}">${esc(label)}</span>` : ''}
     </div>
-    <div class="hidden flex-1 flex-col justify-between gap-6 p-7 text-white lg:flex">
+    <div class="hidden shrink-0 flex-col gap-5 p-7 text-white lg:flex">
       ${photos.length > 1 ? `<div class="flex flex-wrap gap-2">${photos.map((p, k) => `<button type="button" class="gal-thumb" data-gal-thumb="${k}" aria-label="Photo ${k + 1}" ${k ? '' : 'aria-current="true"'}><img src="${esc(img(p, 160, 120))}" alt="" loading="lazy"></button>`).join('')}</div>` : '<span></span>'}
       <div class="flex items-end justify-between gap-6 border-t border-white/10 pt-5 text-[15px]">
         <p class="text-steel">Viewings and test drives by appointment<br><span class="text-white/85">The Yard, Guernsey Press Complex, St Sampsons</span></p>
