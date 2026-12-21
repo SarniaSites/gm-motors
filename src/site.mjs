@@ -401,7 +401,7 @@ pages.push({ path: 'servicing/', active: 'servicing/', render: (r) => `${head({ 
     <section class="section bg-mist">
       <div class="wrap">
         ${sectionHead({ kicker: 'Repairs', title: 'What we fix', text: 'From a warning light or a strange noise to a vehicle that won\'t start. Same-day service is often available.' })}
-        <div class="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
           ${[
             [local(r, 'engine', 'Tuned engine bay of a modified Abarth', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Engine faults and diagnostics', 'Warning lights, limp mode, non-starts and knocks traced and fixed. Call-outs available, and we do health checks before you travel.'],
             [local(r, 'brakes', 'Worn brake discs removed from a car', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Brakes', 'Discs, pads and shoes, brake pipes and hoses.'],
@@ -410,7 +410,7 @@ pages.push({ path: 'servicing/', active: 'servicing/', render: (r) => `${head({ 
             [local(r, 'timing', 'Worn timing chain guides', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Timing belts and chains', 'Timing belts, water pumps, chains and guides.'],
             [local(r, 'panel', 'A rusted panel next to its new replacement', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Welding and corrosion', 'Rusted sections cut out, new panels welded in and the underside undersealed.'],
             [stock('under', { sizes: '(min-width: 1024px) 25vw, 50vw', cls: 'aspect-[4/3] w-full object-cover' }), 'Exhausts, emissions and DPF', 'Exhaust repairs, emissions faults and DPF issues.'],
-          ].map(([img, t, d], i) => `<article class="${i === 0 ? 'sm:col-span-2' : ''}" data-reveal style="--d:${(i % 4) * 0.05}s"><div class="overflow-hidden rounded-[6px] ${i === 0 ? '[&>img]:aspect-[4/3] lg:[&>img]:aspect-[2/1.02]' : ''}">${img}</div><h3 class="h3 mt-5 ${i === 0 ? '' : '!text-[1.15rem]'}">${t}</h3><p class="mt-2 text-[15.5px] leading-relaxed text-ink-soft">${d}</p></article>`).join('\n          ')}
+          ].map(([img, t, d], i) => `<article class="${i === 0 ? 'col-span-2' : ''}" data-reveal style="--d:${(i % 4) * 0.05}s"><div class="overflow-hidden rounded-[6px] ${i === 0 ? '[&>img]:aspect-[4/3] lg:[&>img]:aspect-[2/1.02]' : ''}">${img}</div><h3 class="h3 mt-4 ${i === 0 ? '' : '!text-[1.05rem] sm:!text-[1.15rem]'}">${t}</h3><p class="mt-2 text-[15px] leading-relaxed text-ink-soft sm:text-[15.5px]">${d}</p></article>`).join('\n          ')}
         </div>
         <p class="mt-12 border-t border-line pt-6 text-ink-soft" data-reveal>Also: batteries and electrical repairs, oil leaks, head gaskets, starter motors, roadworthy prep and small fabrication jobs.</p>
       </div>
