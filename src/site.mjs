@@ -3,7 +3,7 @@
 // The output is committed, so the site needs no build step to host, and small text edits can be made in the HTML.
 
 export const SITE = 'https://sarniasites.github.io/gm-motors/';
-export const V = '7'; // bump to refresh cached CSS/JS
+export const V = '8'; // bump to refresh cached CSS/JS
 const PHONE = '07781 129999', TEL = 'tel:+447781129999', EMAIL = 'info@gmmotors.gg';
 const FB = 'https://www.facebook.com/profile.php?id=100063549273335';
 const FORM = 'https://formsubmit.co/toby1@greggs.org'; // drafts post to the studio; switch to Mike's email at go-live
@@ -167,13 +167,14 @@ function footer(r, bar = ['Cars in stock', `${r}cars/`], cta = true) {
 const lines = (arr) => arr.map((l, i) => `<span class="ln"><span style="--i:${i}">${l.replace(/\.$/, '<i class="dot">.</i>')}</span></span>`).join(' ');
 
 /** The big photo hero. Home is full screen; other pages are shorter and have no buttons. */
-function bandHero({ img, title, text, buttons = '', home = false }) {
+function bandHero({ img, title, text, buttons = '', home = false, place = '' }) {
   return `<section class="band band-hero${home ? ' is-home' : ''}">
       <div class="band-img zoom">${img}</div>
       ${home ? '{{GHOST:hero-ghost}}' : ''}
       <div class="wrap relative">
         <div class="hero-in ${home ? 'max-w-[52rem]' : 'max-w-[44rem]'}">
           <h1 class="${home ? 'h1-hero' : 'h1'}">${Array.isArray(title) ? lines(title) : title}</h1>
+          ${place ? `<div class="hero-place">${place}</div>` : ''}
           <p class="hero-sub">${text}</p>
           ${buttons ? `<div class="hero-btns mt-8">${buttons}</div>` : ''}
         </div>
@@ -238,22 +239,39 @@ function form({ r, id = 'book', title, text, subject, reason, options, extra = '
 const vehicleFields = (id) => `<div class="field"><label for="${id}-vehicle">Vehicle <span class="font-normal text-ink-faint">(make and model)</span></label><input id="${id}-vehicle" name="vehicle"></div>
           <div class="field"><label for="${id}-date">Preferred date <span class="font-normal text-ink-faint">(optional)</span></label><input id="${id}-date" name="preferred_date" type="date"></div>`;
 
-const reviews = (cls = '') => `<div class="reviews grid gap-4 lg:grid-cols-[1.3fr_1fr] ${cls}">
-        <figure class="flex flex-col justify-between border border-line bg-white p-8 md:p-12" data-reveal>
+const reviewer = (name) => `<figcaption class="mt-7 flex items-center gap-3"><span class="avatar">${name[0]}</span><span class="font-semibold">${name}</span></figcaption>`;
+const reviews = (cls = '') => `<div class="reviews grid gap-4 lg:grid-cols-[1.25fr_1fr] ${cls}">
+        <figure class="review review-blue flex flex-col justify-between" data-reveal>
           <span class="quote-mark" aria-hidden="true">“</span>
-          <blockquote class="mt-6 text-[clamp(1.2rem,1rem+.7vw,1.5rem)] font-medium leading-[1.45] tracking-[-0.01em]">I am so impressed with GM Motors, excellent service and the most honest garage I've ever dealt with. I wanted to trade my car in for a cheaper one. Mike went above and beyond to find me a suitable car and made sure it was fully serviced before we did the switch.</blockquote>
-          <figcaption class="mt-8 font-semibold">Julie O</figcaption>
+          <blockquote class="mt-4 text-[clamp(1.2rem,1rem+.7vw,1.55rem)] font-medium leading-[1.45] tracking-[-0.01em]">I am so impressed with GM Motors, excellent service and the most honest garage I've ever dealt with. I wanted to trade my car in for a cheaper one. Mike went above and beyond to find me a suitable car and made sure it was fully serviced before we did the switch.</blockquote>
+          ${reviewer('Julie O')}
         </figure>
         <div class="contents lg:grid lg:gap-4">
-          <figure class="flex flex-col border border-line bg-white p-7" data-reveal style="--d:.06s">
-            <blockquote class="text-[16px] leading-relaxed text-ink-soft">Myself and my daughter bought another car from GM Motors today. Mike, you went above and beyond to help us out, from a full service to having the car in tip top condition before collection. I would highly recommend GM Motors to anyone looking for an excellent second hand vehicle and excellent service.</blockquote>
-            <figcaption class="mt-5 font-semibold">Wendy B</figcaption>
+          <figure class="review flex flex-col justify-between bg-white" data-reveal style="--d:.06s">
+            <span class="quote-mark !text-blue" aria-hidden="true">“</span>
+            <blockquote class="mt-3 text-[16px] leading-relaxed text-ink-soft">Myself and my daughter bought another car from GM Motors today. Mike, you went above and beyond to help us out, from a full service to having the car in tip top condition before collection. I would highly recommend GM Motors to anyone looking for an excellent second hand vehicle and excellent service.</blockquote>
+            ${reviewer('Wendy B')}
           </figure>
-          <figure class="flex items-center bg-ink p-7 text-white" data-reveal style="--d:.12s">
-            <blockquote class="text-lg font-semibold leading-snug">Brilliant service, I couldn't be more pleased with my vehicle!</blockquote>
+          <figure class="review flex flex-col justify-between bg-ink text-white" data-reveal style="--d:.12s">
+            <span class="quote-mark !text-blue-light" aria-hidden="true">“</span>
+            <blockquote class="mt-3 text-lg font-semibold leading-snug">Brilliant service, I couldn't be more pleased with my vehicle!</blockquote>
+            <figcaption class="mt-5 text-[15px] text-white/60">GM Motors customer</figcaption>
           </figure>
         </div>
       </div>`;
+
+const findUs = (r) => `    <section class="section" id="find-us">
+      <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+        <div data-reveal>
+          <p class="kicker text-blue">Find us</p>
+          <h2 class="h2 mt-4">Unit 5, The Yard</h2>
+          <p class="mt-3 text-lg text-ink-soft">Guernsey Press Complex, St Sampsons, GY2 4WX</p>
+          <div class="mt-8 max-w-[26rem]">${hours()}</div>
+          <div class="mt-8 flex flex-wrap gap-3"><a href="${MAPS_DIR}" target="_blank" rel="noopener" class="btn btn-dark">Get directions ${ARR}</a><a href="${r}contact/" class="btn btn-line">Contact us</a></div>
+        </div>
+        <div data-reveal style="--d:.08s">${mapBlock('min-h-[340px] lg:min-h-full')}</div>
+      </div>
+    </section>`;
 
 const hours = (dark = false) => `<dl class="space-y-2 text-[16px] tnum" data-hours>
             <div class="flex justify-between gap-4 border-b ${dark ? 'border-white/10' : 'border-line'} pb-2" data-day="1-5"><dt>Monday to Friday</dt><dd class="font-semibold">9am to 5pm</dd></div>
@@ -300,6 +318,7 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
       home: true,
       img: HERO_IMG,
       title: ['Used cars.', 'Servicing.', 'Valeting.'],
+      place: 'St Sampsons, Guernsey',
       text: 'We sell used cars and service and repair cars, vans and trucks from Unit 5 on the Guernsey Press Complex. Valets can be done at your home or work.',
       buttons: `<a href="cars/" class="btn btn-blue">See the cars ${ARR}</a><a href="servicing/#book" class="btn btn-line-light">Book a service</a>`,
     })}
@@ -318,18 +337,13 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
     </section>
 
     <section class="navy-band on-dark relative overflow-hidden text-white">
-      {{GHOST:navy-ghost}}
-      <div class="wrap relative grid gap-12 py-[clamp(4.5rem,9vw,8rem)] lg:grid-cols-[0.9fr_1.2fr] lg:items-end lg:gap-16">
+      <div class="wrap relative grid items-center gap-10 py-[clamp(4.5rem,9vw,8rem)] lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div>
           <div class="kicker text-white/75" data-reveal>In Mike's words</div>
           <blockquote class="band-quote mt-5" data-reveal style="--d:.06s">“Our aim is simple: reliable service, honest advice and great results for every customer.”</blockquote>
           <p class="mt-5 text-[15px] text-white/60" data-reveal style="--d:.12s">Mike, GM Motors</p>
         </div>
-        <dl class="stats">
-          <div data-reveal><dt>Years servicing cars</dt><dd><span data-count-to="20">20</span>+</dd></div>
-          <div data-reveal style="--d:.08s"><dt>Years in valeting</dt><dd><span data-count-to="7">7</span>+</dd></div>
-          <div data-reveal style="--d:.16s"><dt>Commercial parts available</dt><dd><span data-count-to="25000">25,000</span>+</dd></div>
-        </dl>
+        {{GHOST:navy-mark}}
       </div>
     </section>
 
@@ -372,18 +386,7 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-        <div data-reveal>
-          <p class="kicker text-blue">Find us</p>
-          <h2 class="h2 mt-4">Unit 5, The Yard</h2>
-          <p class="mt-3 text-lg text-ink-soft">Guernsey Press Complex, St Sampsons, GY2 4WX</p>
-          <div class="mt-8 max-w-[26rem]">${hours()}</div>
-          <div class="mt-8 flex flex-wrap gap-3"><a href="${MAPS_DIR}" target="_blank" rel="noopener" class="btn btn-dark">Get directions ${ARR}</a><a href="contact/" class="btn btn-line">Contact us</a></div>
-        </div>
-        <div data-reveal style="--d:.08s">${mapBlock('min-h-[340px] lg:min-h-full')}</div>
-      </div>
-    </section>
+    ${findUs(r)}
   </main>
   ${footer(r, undefined, false)}
 {{SNAPSHOT}}
@@ -627,8 +630,10 @@ pages.push({ path: 'about/', active: 'about/', render: (r) => `${head({ r, path:
         ${reviews('mt-10')}
       </div>
     </section>
+
+    <div class="border-t border-line">${findUs(r)}</div>
   </main>
-  ${footer(r, ['Get in touch', '../contact/'])}
+  ${footer(r, ['Get in touch', '../contact/'], false)}
   <script type="module" src="../assets/js/main.js?v=${V}"></script>
 </body>
 </html>` });

@@ -80,10 +80,12 @@
   .band-img img { width: 100%; height: 100%; object-fit: cover; }
   .band::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,8,10,.9) 0%, rgba(8,8,10,.7) 38%, rgba(8,8,10,.25) 75%, rgba(8,8,10,.15) 100%), linear-gradient(0deg, rgba(8,8,10,.55) 0%, rgba(8,8,10,0) 40%); }
   .band-hero::after { background: linear-gradient(180deg, rgba(8,8,10,.55) 0%, rgba(8,8,10,0) 22%), linear-gradient(90deg, rgba(8,8,10,.9) 0%, rgba(8,8,10,.7) 38%, rgba(8,8,10,.25) 75%, rgba(8,8,10,.15) 100%), linear-gradient(0deg, rgba(8,8,10,.6) 0%, rgba(8,8,10,0) 45%); }
-  .band-hero { min-height: min(64svh, 600px); display: flex; align-items: flex-end; }
-  .band-hero > .wrap { padding-top: calc(var(--header-h) + 2.5rem); padding-bottom: clamp(2.25rem, 5vw, 4rem); }
-  .band-hero.is-home { min-height: 100svh; }
-  .band-hero.is-home > .wrap { padding-bottom: clamp(2.5rem, 9vh, 6.5rem); }
+  .band-hero { min-height: min(50svh, 470px); display: flex; align-items: flex-end; }
+  .band-hero > .wrap { padding-top: calc(var(--header-h) + 2rem); padding-bottom: clamp(2.25rem, 4.5vw, 3.75rem); }
+  .band-hero.is-home { min-height: 100svh; align-items: center; }
+  .band-hero.is-home > .wrap { padding-top: var(--header-h); padding-bottom: 2rem; }
+  .hero-place { display: flex; align-items: center; gap: .7rem; margin-top: 1.1rem; font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); font-weight: 600; font-stretch: 108%; letter-spacing: -0.02em; color: #fff; }
+  .hero-place::before { content: ''; width: .45em; height: .45em; transform: rotate(45deg); background: #9BA4FF; flex: none; }
   .band-hero.is-home::after { background: linear-gradient(180deg, rgba(8,8,10,.6) 0%, rgba(8,8,10,0) 24%), linear-gradient(90deg, rgba(8,8,10,.92) 0%, rgba(8,8,10,.72) 42%, rgba(8,8,10,.2) 78%, rgba(8,8,10,.1) 100%), linear-gradient(0deg, rgba(8,8,10,.55) 0%, rgba(8,8,10,0) 40%); }
   .hero-sub { margin-top: 1.4rem; max-width: 36rem; font-size: 1.0625rem; line-height: 1.6; color: rgba(255,255,255,.82); }
   @media (min-width: 768px) { .hero-sub { font-size: 1.2rem; margin-top: 1.75rem; } }
@@ -139,7 +141,17 @@
   .hero-ghost { z-index: 0; right: -6vw; top: 50%; width: min(78vh, 62vw); height: auto; translate: 0 -50%; opacity: .4 !important; }
   .hero-ghost path { stroke-width: 1.8; }
   @media (max-width: 1023px) { .hero-ghost { display: none; } }
-  .navy-ghost { right: -8rem; bottom: -10rem; width: 34rem; opacity: .14 !important; }
+  .navy-mark { position: relative; justify-self: center; width: min(100%, 22rem); height: auto; opacity: .9 !important; color: #9BA4FF; }
+  .navy-mark path { stroke-width: 3.5; }
+  @media (max-width: 1023px) { .navy-mark { justify-self: start; width: 9rem; order: -1; } .navy-mark path { stroke-width: 2.5; } }
+  /* Reviews */
+  .review { border-radius: 6px; padding: 2rem; border: 1px solid #E4E4E0; }
+  .review.bg-ink { border-color: #0B0B0D; }
+  .review-blue { background: #2E3BB2; color: #fff; border-color: #2E3BB2; background-image: radial-gradient(120% 100% at 100% 0%, #3F4CC8 0%, rgba(63,76,200,0) 60%); }
+  .review-blue .quote-mark { color: #fff !important; opacity: .5; }
+  .review-blue .avatar { background: #fff; color: #2E3BB2; }
+  @media (min-width: 768px) { .review { padding: 2.25rem; } .review-blue { padding: 3rem; } }
+  .avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #2E3BB2; color: #fff; font-weight: 600; font-size: 16px; flex: none; }
   .footer-ghost { right: -10rem; top: -6rem; width: 36rem; opacity: .07 !important; }
 
   /* Navy brand band with counting stats */
@@ -170,8 +182,10 @@
     .tiles > .tile p { color: #4A4B53; font-size: 15px; line-height: 1.45; margin-top: 4px; }
     .tiles > .tile:hover img { transform: none; }
     .band:not(.band-hero) { display: flex; align-items: flex-end; min-height: 66svh; }
-    .band-hero.is-home > .wrap { padding-bottom: 2.25rem; }
-    .reviews .quote-mark { display: none; }
+    .band-hero.is-home { align-items: flex-end; }
+    .band-hero.is-home > .wrap { padding-bottom: 2.5rem; }
+    .band-hero { min-height: 0; }
+    .band-hero:not(.is-home) > .wrap { padding-top: calc(var(--header-h) + 5.5rem); }
   }
   @media (max-width: 1023px) {
     .reviews { display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 420px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }

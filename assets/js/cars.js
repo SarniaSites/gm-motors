@@ -1,6 +1,6 @@
 // GM Motors: car stock (from Sanity), the stock page filters and the car sheet (pop-up)
-import { liveUrl, sortCars, cardHTML, img, srcset, money, miles, esc, statusLabel } from './render.js?v=7';
-import { setupRail, watchReveals } from './main.js?v=7';
+import { liveUrl, sortCars, cardHTML, img, srcset, money, miles, esc, statusLabel } from './render.js?v=8';
+import { setupRail, watchReveals } from './main.js?v=8';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
