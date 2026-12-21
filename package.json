@@ -4,9 +4,9 @@
   "description": "GM Motors website: static HTML, Tailwind and Sanity for the car stock",
   "scripts": {
     "build": "tailwindcss -c tailwind.config.cjs -i ./src/input.css -o ./assets/css/styles.css --minify",
-    "watch": "tailwindcss -c tailwind.config.cjs -i ./src/input.css -o ./assets/css/styles.css --watch",
-    "cars": "node scripts/build-cars.mjs --fetch",
-    "cars:offline": "node scripts/build-cars.mjs"
+    "pages": "node scripts/build-pages.mjs",
+    "all": "node scripts/build-pages.mjs && tailwindcss -c tailwind.config.cjs -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "cars": "node scripts/build-pages.mjs --fetch && tailwindcss -c tailwind.config.cjs -i ./src/input.css -o ./assets/css/styles.css --minify"
   },
   "devDependencies": {
     "@fontsource-variable/unbounded": "^5.3.1",
@@ -14,5 +14,8 @@
     "sharp": "^0.34.0",
     "tailwindcss": "^3.4.17"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1"
+  }
 }

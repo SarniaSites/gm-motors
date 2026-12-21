@@ -6,35 +6,46 @@ Draft: https://sarniasites.github.io/gm-motors/ · preview link: https://sarnias
 
 ## Folder layout
 
+Every page is generated from one file, `src/site.mjs`, by `npm run pages`. The output is plain HTML that's committed, so hosting needs no build step.
+
 ```
-index.html            Home: hero, cars in stock, services (tabs), workshop strip, about, reviews, map, contact
-cars/index.html       All cars, with body type / gearbox / fuel filters, search and sort
-thanks.html, 404.html Form thank-you page and not-found page (404 uses <base href="/gm-motors/">, change it to "/" on the real domain)
-assets/css/styles.css Compiled Tailwind (built from src/input.css — don't edit by hand)
-assets/js/render.js   How a car card looks + the Sanity query. Shared by the browser and the build script
-assets/js/cars.js     Loads the stock, filters, and the car pop-up (sheet) with gallery, specs, test-drive form, share
-assets/js/main.js     Header, menu, scroll reveals, service tabs, draggable rails, the scroll-drawn logo, map, form, opening hours
-assets/fonts/         Unbounded + Wix Madefor Text (self-hosted, OFL licences included)
-images/brand/         Logo (white and navy) and the diamond mark, as SVG, from GM Motors' own vector logo
-images/work/          Workshop photos from their Facebook page, WebP in two sizes
-data/cars.json        Snapshot of the stock used to pre-render the HTML
-scripts/build-cars.mjs  Re-renders the cars into the HTML (see "Cars and Sanity")
-scripts/images.mjs    One-off script that made images/work from the Facebook pack
-_fb-pack/             The Facebook source pack (not published: GitHub Pages skips folders starting with _)
+index.html              Home: hero, cars in stock, the four services (each links to its page), workshop band, about, reviews, find us
+cars/index.html         All cars, with body type / gearbox / fuel filters, search and sort, and the car pop-up
+servicing/index.html    Servicing from £129, what we fix (with real job photos), commercial and fleet, recent jobs, booking form
+valeting/index.html     The four valet packages, mobile valeting, booking form
+parts/index.html        Commercial parts through 3G Truck & Trailer Parts, how ordering works, parts enquiry form
+about/index.html        Mike, the business, local sponsorship, reviews
+contact/index.html      Map, address, hours (with "Open now"), contact form
+thanks.html, 404.html   Form thank-you page and not-found page (404 uses <base href="/gm-motors/">, change it to "/" on the real domain)
+src/site.mjs            ALL page content and layout (header, footer, every page). Edit text here, then npm run all
+src/input.css           Design system (Tailwind source). assets/css/styles.css is built from it
+assets/js/render.js     How a car card looks + the Sanity query. Shared by the browser and the build
+assets/js/cars.js       Loads the stock, filters, and the car pop-up (gallery, specs, test-drive form, share, swipe down to close)
+assets/js/main.js       Header, menu, reveals, rails, map (loads when near), forms, opening hours. No scroll-linked effects, so it stays smooth
+assets/fonts/           Mona Sans variable (self-hosted, OFL licence included)
+images/brand/           Logo (white and navy) and the diamond mark, as SVG, from GM Motors' own vector logo
+images/work/            Their photos (Facebook + the van and red Focus Toby sent), WebP in up to three sizes
+data/cars.json          Snapshot of the stock used to pre-render the HTML
+scripts/build-pages.mjs Builds every page and pre-renders the cars into them
+scripts/images*.mjs     One-off scripts that made images/work
+_fb-pack/               The Facebook source pack (not published: GitHub Pages skips folders starting with _)
 ```
+
+Stock photos (valeting, oil, under-car) are free Unsplash photos stored in the Sanity project's media and listed in `STOCK` in `src/site.mjs`. Swap them for Mike's own photos when he has some.
 
 ## Brand
 
+Black and white with a blue accent, square-cornered buttons.
+
 | Name | Hex | Used for |
 |---|---|---|
-| navy-900 | `#070939` | Logo navy (sampled from their logo file). Brand panels, buttons, prices |
-| navy-950 | `#04051C` | Darkest ground: hero overlay, about, footer |
-| steel | `#B7B9C8` | The silver-grey in the logo. Muted text on navy |
-| paper | `#F3F2EE` | Warm off-white page background |
-| ink | `#0C0E2B` | Body text on paper |
-| amber | `#FF8A1F` | Action colour only (Call, Browse, Book), like an indicator against the navy |
+| ink | `#0B0B0D` | Text, dark buttons, dark sections |
+| paper / mist | `#FFFFFF` / `#F4F4F1` | Page ground / alternate sections |
+| line | `#E4E4E0` | Hairlines and borders |
+| navy | `#262B4C` | The blue of their van and sign |
+| blue | `#2E3BB2` | Accent: kickers, ticks, numbers, finance, focus (light `#9BA4FF` on dark) |
 
-Fonts: **Unbounded** (headings; wide and rounded like the "gm motors" wordmark) and **Wix Madefor Text** (body). The logo was not redrawn: it is their own vector logo from gmmotors.gg.
+Font: **Mona Sans** (variable, headings set slightly wide at 108%). The logo was not redrawn: it is their own vector logo from gmmotors.gg.
 
 ## Cars and Sanity
 
@@ -43,20 +54,18 @@ Fonts: **Unbounded** (headings; wide and rounded like the "gm motors" wordmark) 
 - **Website settings** (one document): the home page hero photo, the car in that photo (shows the "Pictured" link) and an optional one-line notice.
 - CORS origins allowed: sarniasites.github.io, gmmotors.gg, www.gmmotors.gg, *.pages.dev, localhost:8080. Add the final domain if it's different.
 - Every car gets its own link: `/cars/?car=<slug>` opens it in the pop-up. Good for sharing on Facebook.
-- `npm run cars` fetches the latest stock and re-renders it into the HTML (for Google). On Cloudflare Pages set the build command to `npm install && npm run cars && npm run build`, output = repo root, then add a Sanity webhook (manage.sanity.io → API → Webhooks, on create/update/delete of `car`) pointing at a Pages deploy hook. Batch edits are fine: 500 builds a month is plenty.
+- `npm run cars` fetches the latest stock, rebuilds every page with it (for Google) and builds the CSS. On Cloudflare Pages set the build command to `npm install && npm run cars`, output = repo root, then add a Sanity webhook (manage.sanity.io → API → Webhooks, on create/update/delete of `car`) pointing at a Pages deploy hook. Batch edits are fine: 500 builds a month is plenty.
 - Keep it free: Sanity's free plan has a 10,000 document limit and every photo counts. Delete sold cars (and their photos in Media) after a few weeks.
 
 ## Editing
 
-- Text: edit `index.html` / `cars/index.html` directly.
-- Colours or fonts: `tailwind.config.cjs`, then `npm install && npm run build`.
-- Valet prices and services: the "What we do" section in `index.html` (four tabs).
-- Opening hours: the "Opening hours" list in `index.html`, the `hours` numbers in `assets/js/main.js` (Open now), and the JSON-LD at the top of `index.html`.
-- Workshop photos: add a WebP pair to `images/work/` and copy one of the `<figure class="job">` blocks.
+- Text, prices, packages, opening hours: `src/site.mjs`, then `npm install` (once) and `npm run all`. Opening hours also live in `assets/js/main.js` ("Open now") and the JSON-LD in `scripts/build-pages.mjs`.
+- Colours or type: `tailwind.config.cjs` / `src/input.css`, then `npm run all`.
+- Bump `V` in `src/site.mjs` after changing CSS or JS so browsers fetch the new files.
 
 ## Checks
 
-`tools/type-check.py` passes on both pages at 390, 768 and 1440. `tools/slop-lint.mjs` has no fails on the stock page; on the home page it counts the workshop photo strip as a second "card grid". It's a horizontal photo gallery (a strip of real job photos with alternating heights), not a grid of identical feature cards, so it stays.
+`tools/type-check.py` passes on every page at 390, 768 and 1440. `tools/slop-lint.mjs` has no fails on home, valeting, about or cars. It flags the servicing page (the "what we fix" photos plus the recent-jobs photo rail), the parts page (photo strip plus the three order steps on phones) and the contact page (the Facebook link is on the contact page itself). Those are photo galleries and a contact link, so they stay.
 
 ## Going live — checklist
 
@@ -66,8 +75,8 @@ Fonts: **Unbounded** (headings; wide and rounded like the "gm motors" wordmark) 
 - [ ] Check the three reviews are OK to use (from the old site's testimonials; Wendy's wording lightly tidied)
 - [ ] Client buys their domain in their own name, or keep gmmotors.gg and move it (roughly £30–40 a year for .gg)
 - [ ] Help the client create a free Cloudflare account in their name; connect this repo to Cloudflare Pages (production branch main, build as above) and add the domain
-- [ ] Swap `https://sarniasites.github.io/gm-motors/` for the real domain everywhere: canonical, og tags, JSON-LD, sitemap, robots, `_next` in the forms, `SITE` in assets/js/cars.js and scripts/build-cars.mjs, and the 404 `<base>`
-- [ ] Switch both forms (contact and test drive) from the team's email to Mike's (`FORM_EMAIL` in cars.js and the form in index.html) and activate FormSubmit
+- [ ] Swap `https://sarniasites.github.io/gm-motors/` for the real domain everywhere: canonical, og tags, JSON-LD, sitemap, robots, `_next` in the forms, `SITE` in assets/js/cars.js and src/site.mjs, and the 404 `<base>`
+- [ ] Switch all forms (contact, booking, valet, parts and test drive) from the team's email to Mike's (`FORM_EMAIL` in cars.js and `FORM` in src/site.mjs) and activate FormSubmit
 - [ ] Transfer the Sanity project to an organisation the client owns (or add them as admin)
 - [ ] Optional: transfer the repo to the client's GitHub
 

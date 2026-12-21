@@ -65,17 +65,16 @@ export function cardHTML(car, { base = 'cars/', eager = false } = {}) {
   return `<article class="car-card" data-status="${esc(car.status)}" data-slug="${esc(car.slug)}">
   <a href="${base}?car=${encodeURIComponent(car.slug)}" data-car="${esc(car.slug)}" aria-label="${esc(car.title)}, ${esc(money(car.price))}${label ? ', ' + esc(label) : ''}">
     <div class="car-media"${lqip}>
-      <img src="${esc(img(photo, 720, 540))}" srcset="${esc(srcset(photo, 4 / 3))}" sizes="(min-width: 1024px) 400px, 84vw" width="720" height="540" alt="${esc(photo?.alt || car.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
+      <img src="${esc(img(photo, 720, 540))}" srcset="${esc(srcset(photo, 4 / 3))}" sizes="(min-width: 1024px) 380px, 82vw" width="720" height="540" alt="${esc(photo?.alt || car.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
       ${label ? `<span class="car-badge" data-status="${esc(car.status)}">${esc(label)}</span>` : ''}
     </div>
-    <div class="flex flex-1 flex-col gap-3 p-5 md:p-6">
-      <h3 class="text-[1.15rem] leading-snug tracking-[-0.02em] text-ink">${esc(car.title).replace(/-/g, '\u2011')}</h3>
-      <p class="flex flex-wrap items-center text-[15px] text-ink-soft tnum">${bits}</p>
-      <div class="mt-auto flex items-end justify-between gap-3 pt-2">
+    <div class="flex flex-1 flex-col p-5">
+      <h3 class="text-[1.1rem] font-semibold leading-snug tracking-[-0.015em]">${esc(car.title).replace(/-/g, '\u2011')}</h3>
+      <p class="mt-1.5 flex flex-wrap items-center text-[15px] text-ink-faint tnum">${bits}</p>
+      <div class="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4 mt-5">
         <div>
-          ${car.wasPrice && car.wasPrice > car.price ? `<span class="block text-sm text-ink-faint line-through tnum">${esc(money(car.wasPrice))}</span>` : ''}
-          <span class="font-display text-[1.6rem] font-semibold leading-none tracking-[-0.03em] text-navy-900 tnum">${esc(money(car.price))}</span>
-          ${car.finance ? '<span class="mt-2 block text-sm font-semibold text-ink-soft">Finance available</span>' : ''}
+          <span class="flex items-baseline gap-2"><span class="text-[1.45rem] font-semibold leading-none tracking-[-0.02em] tnum">${esc(money(car.price))}</span>${car.wasPrice && car.wasPrice > car.price ? `<span class="text-sm text-ink-faint line-through tnum">${esc(money(car.wasPrice))}</span>` : ''}</span>
+          ${car.finance ? '<span class="mt-1.5 block text-sm font-medium text-blue">Finance available</span>' : ''}
         </div>
         <span class="car-go">${ARROW}</span>
       </div>

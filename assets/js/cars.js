@@ -1,6 +1,6 @@
 // GM Motors: car stock (from Sanity), the stock page filters and the car sheet (pop-up)
-import { liveUrl, sortCars, cardHTML, img, srcset, money, miles, esc, statusLabel } from './render.js?v=3';
-import { setupRail, watchReveals } from './main.js?v=3';
+import { liveUrl, sortCars, cardHTML, img, srcset, money, miles, esc, statusLabel } from './render.js?v=5';
+import { setupRail, watchReveals } from './main.js?v=5';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -23,20 +23,20 @@ function renderHome() {
   const featured = forSale.filter((c) => c.featured !== false).slice(0, 8);
   const list = featured.length ? featured : forSale.slice(0, 8);
   rail.innerHTML = list.map((c, i) => cardHTML(c, { base: BASE, eager: i < 2 })).join('') +
-    `<a href="cars/" class="group flex flex-col justify-between rounded-[22px] bg-navy-900 p-7 text-white" style="scroll-snap-align:start">
-       <span class="font-display text-[1.6rem] font-semibold leading-tight tracking-[-0.03em]">See all ${forSale.length} cars</span>
-       <span class="flex items-center justify-between text-steel"><span>Filter by body type, gearbox and price</span><span class="car-go !bg-amber !text-navy-950 transition-transform duration-500 group-hover:-rotate-45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+    `<a href="cars/" class="group flex min-h-[320px] flex-col justify-between rounded-[6px] bg-ink p-7 text-white" style="scroll-snap-align:start">
+       <span class="text-[1.6rem] font-semibold leading-tight tracking-[-0.02em]">See all ${forSale.length} cars</span>
+       <span class="flex items-center justify-between gap-4 text-white/60"><span>Filter by body type, gearbox and price</span><span class="car-go !border-white/30 !text-white group-hover:!bg-white group-hover:!text-ink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
      </a>`;
-  $$('[data-stock-count]').forEach((el) => { el.textContent = `${forSale.length} ${forSale.length === 1 ? 'car' : 'cars'}`; });
+  $$('[data-stock-count]').forEach((el) => { el.textContent = `(${forSale.length})`; });
   setupRail('cars');
   rail.__update?.();
 
   // Two cars in the "Car sales" tab
   const pics = $('[data-sales-pics]');
   if (pics) pics.innerHTML = forSale.slice(0, 2).map((c, i) => `
-    <a href="${BASE}?car=${encodeURIComponent(c.slug)}" data-car="${esc(c.slug)}" class="group relative block overflow-hidden rounded-[20px] ${i ? 'mt-10' : ''}">
+    <a href="${BASE}?car=${encodeURIComponent(c.slug)}" data-car="${esc(c.slug)}" class="group relative block overflow-hidden rounded-[6px] ${i ? 'mt-10' : ''}">
       <img src="${esc(img(c.photos[0], 600, 800))}" width="600" height="800" alt="${esc(c.photos[0].alt || c.title)}" loading="lazy" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105">
-      <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4 pt-12 text-[15px] font-semibold">${esc(c.title)}<span class="block font-display text-lg tnum text-amber">${esc(money(c.price))}</span></span>
+      <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-4 pt-12 text-[15px] font-semibold">${esc(c.title)}<span class="block text-lg tnum">${esc(money(c.price))}</span></span>
     </a>`).join('');
 
   // Hero: "Pictured" link, a different photo if Mike changed it, and the notice line
@@ -105,7 +105,7 @@ function applyFilters() {
   };
   if (sorters[filters.sort]) list = [...list.filter((c) => c.status !== 'sold').sort(sorters[filters.sort]), ...list.filter((c) => c.status === 'sold')];
   grid.innerHTML = list.map((c, i) => cardHTML(c, { base: BASE, eager: i < 3 })).join('');
-  $$('.car-card', grid).forEach((el, i) => { el.style.animation = reduce ? 'none' : `fadeUp .6s var(--ease) ${Math.min(i, 8) * 50}ms both`; el.style.opacity = reduce ? '1' : '0'; el.style.transform = 'translateY(12px)'; });
+  if (!reduce) $$('.car-card', grid).forEach((el, i) => { el.style.opacity = '0'; el.style.transform = 'translateY(12px)'; el.style.animation = `up .5s var(--ease) ${Math.min(i, 8) * 40}ms forwards`; });
   const forSale = data.cars.filter((c) => c.status !== 'sold').length;
   const count = $('[data-count]');
   if (count) count.textContent = list.length === data.cars.length ? `${forSale} ${forSale === 1 ? 'car' : 'cars'} for sale` : `Showing ${list.length} of ${data.cars.length}`;
@@ -194,46 +194,46 @@ function sheetHTML(c) {
   let i = 0;
   const n = () => `style="--i:${i++}"`;
   return `
-  <div class="sheet-gallery lg:flex lg:flex-col lg:bg-navy-950">
+  <div class="sheet-gallery lg:flex lg:flex-col lg:bg-ink">
     <div class="relative aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:flex-1">
       <div class="gal-track" data-gal tabindex="0" aria-label="Photos of the ${esc(c.title)}">
-        ${photos.map((p, k) => `<figure style="background-image:linear-gradient(rgba(4,5,28,.5),rgba(4,5,28,.5)),url('${p.lqip || ''}');background-size:cover;background-position:center"><img src="${esc(img(p, 1600))}" srcset="${esc(srcset(p, 0, [640, 960, 1400, 1800]))}" sizes="(min-width:1024px) 60vw, 100vw" width="${p.w || 1600}" height="${p.h || 1200}" alt="${esc(p.alt || c.title)}" ${k ? 'loading="lazy"' : ''}></figure>`).join('')}
+        ${photos.map((p, k) => `<figure style="background-image:linear-gradient(rgba(8,8,10,.55),rgba(8,8,10,.55)),url('${p.lqip || ''}');background-size:cover;background-position:center"><img src="${esc(img(p, 1600))}" srcset="${esc(srcset(p, 0, [640, 960, 1400, 1800]))}" sizes="(min-width:1024px) 60vw, 100vw" width="${p.w || 1600}" height="${p.h || 1200}" alt="${esc(p.alt || c.title)}" ${k ? 'loading="lazy"' : ''}></figure>`).join('')}
       </div>
       ${photos.length > 1 ? `
       <button type="button" class="gal-nav absolute left-3 top-1/2 -translate-y-1/2" data-gal-prev aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="gal-nav absolute right-3 top-1/2 -translate-y-1/2" data-gal-next aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span class="absolute bottom-3 left-3 rounded-full bg-navy-950/80 px-3 py-1 text-sm font-semibold text-white tnum" data-gal-count>1 / ${photos.length}</span>
+      <span class="absolute bottom-3 left-3 bg-ink/80 px-2.5 py-1 text-sm font-semibold text-white tnum" data-gal-count>1 / ${photos.length}</span>
       ` : ''}
       ${label ? `<span class="car-badge !left-4 !top-4" data-status="${esc(c.status)}">${esc(label)}</span>` : ''}
     </div>
     <div class="hidden shrink-0 flex-col gap-5 p-7 text-white lg:flex">
       ${photos.length > 1 ? `<div class="flex flex-wrap gap-2">${photos.map((p, k) => `<button type="button" class="gal-thumb" data-gal-thumb="${k}" aria-label="Photo ${k + 1}" ${k ? '' : 'aria-current="true"'}><img src="${esc(img(p, 160, 120))}" alt="" loading="lazy"></button>`).join('')}</div>` : '<span></span>'}
       <div class="flex items-end justify-between gap-6 border-t border-white/10 pt-5 text-[15px]">
-        <p class="text-steel">Viewings and test drives by appointment<br><span class="text-white/85">The Yard, Guernsey Press Complex, St Sampsons</span></p>
-        <a href="${TEL}" class="link-u shrink-0 font-display font-semibold text-amber tnum">${PHONE}</a>
+        <p class="text-white/55">Viewings and test drives by appointment<br><span class="text-white/85">The Yard, Guernsey Press Complex, St Sampsons</span></p>
+        <a href="${TEL}" class="shrink-0 font-semibold tnum hover:underline">${PHONE}</a>
       </div>
     </div>
   </div>
   <div class="sheet-info">
     <div class="sheet-in px-5 pb-32 pt-7 md:px-10 md:pb-12 md:pt-10">
       <p class="flex flex-wrap gap-2 text-sm font-semibold" ${n()}>
-        ${c.make ? `<span class="rounded-full bg-navy-900 px-3 py-1 text-white">${esc(c.make)}</span>` : ''}
-        ${c.finance ? '<span class="rounded-full bg-amber/20 px-3 py-1 text-navy-900 ring-1 ring-inset ring-amber">Finance available</span>' : ''}
-        ${c.status === 'prep' ? '<span class="rounded-full px-3 py-1 text-ink-soft ring-1 ring-inset ring-ink/20">In preparation</span>' : ''}
+        ${c.make ? `<span class="bg-ink px-2.5 py-1 text-white">${esc(c.make)}</span>` : ''}
+        ${c.finance ? '<span class="bg-blue/10 px-2.5 py-1 text-blue">Finance available</span>' : ''}
+        ${c.status === 'prep' ? '<span class="px-2.5 py-1 text-ink-soft ring-1 ring-inset ring-ink/20">In preparation</span>' : ''}
       </p>
-      <h2 id="sheet-title" class="mt-4 text-[clamp(1.6rem,1.2rem+1.6vw,2.3rem)] leading-[1.08] text-navy-900" ${n()}>${esc(c.title).replace(/-/g, '\u2011')}</h2>
+      <h2 id="sheet-title" class="mt-4 text-[clamp(1.6rem,1.2rem+1.4vw,2.2rem)] leading-[1.1]" ${n()}>${esc(c.title).replace(/-/g, '\u2011')}</h2>
       <div class="mt-5 flex flex-wrap items-end gap-x-4 gap-y-1" ${n()}>
-        <span class="font-display text-[2.4rem] font-semibold leading-none tracking-[-0.04em] text-navy-900 tnum">${esc(money(c.price))}</span>
-        ${save ? `<span class="pb-1 text-ink-faint line-through tnum">${esc(money(c.wasPrice))}</span><span class="mb-1 rounded-full bg-amber px-2.5 py-0.5 text-sm font-semibold text-navy-950 tnum">Save ${esc(money(save))}</span>` : ''}
+        <span class="text-[2.3rem] font-semibold leading-none tracking-[-0.03em] tnum">${esc(money(c.price))}</span>
+        ${save ? `<span class="pb-1 text-ink-faint line-through tnum">${esc(money(c.wasPrice))}</span><span class="mb-1 bg-blue px-2.5 py-0.5 text-sm font-semibold text-white tnum">Save ${esc(money(save))}</span>` : ''}
       </div>
       ${c.summary ? `<p class="mt-5 text-[17px] leading-relaxed text-ink-soft" ${n()}>${esc(c.summary)}</p>` : ''}
       <div class="mt-7 grid gap-2 sm:grid-cols-2" ${n()}>
-        ${c.status === 'sold' ? `<a href="${BASE || './'}" class="btn btn-navy sm:col-span-2">See cars still for sale</a>` : `
-        <button type="button" class="btn btn-amber" data-test-drive>Book a test drive</button>
-        <a href="${TEL}" class="btn btn-navy">${icon('phone')} Call about this car</a>`}
+        ${c.status === 'sold' ? `<a href="${BASE || './'}" class="btn btn-dark sm:col-span-2">See cars still for sale</a>` : `
+        <button type="button" class="btn btn-dark" data-test-drive>Book a test drive</button>
+        <a href="${TEL}" class="btn btn-line">${icon('phone')} Call about this car</a>`}
       </div>
-      <form class="mt-4 hidden gap-3 rounded-[20px] bg-paper-50 p-5 ring-1 ring-ink/10" action="https://formsubmit.co/${FORM_EMAIL}" method="POST" data-td-form>
-        <p class="font-display text-[1.05rem] font-semibold text-navy-900">Book a test drive</p>
+      <form class="mt-4 hidden gap-3 rounded-[6px] bg-mist p-5" action="https://formsubmit.co/${FORM_EMAIL}" method="POST" data-td-form>
+        <p class="text-[1.05rem] font-semibold">Book a test drive</p>
         <input type="hidden" name="_subject" value="Test drive request – ${esc(enquiry)} (website draft)">
         <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="${SITE}thanks.html">
@@ -242,28 +242,28 @@ function sheetHTML(c) {
         <div class="field"><label for="td-name">Name</label><input id="td-name" name="name" autocomplete="name" required><p class="err">Please add your name.</p></div>
         <div class="field"><label for="td-phone">Phone</label><input id="td-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="err">Please add a phone number.</p></div>
         <div class="field"><label for="td-when">When suits you? <span class="font-normal text-ink-faint">(optional)</span></label><input id="td-when" name="preferred_time" placeholder="e.g. Saturday morning"></div>
-        <button type="submit" class="btn btn-amber w-full" data-submit>Send request</button>
+        <button type="submit" class="btn btn-dark w-full" data-submit>Send request</button>
       </form>
-      ${specs.length ? `<h3 class="mt-10 text-[1.05rem] text-navy-900" ${n()}>Specification</h3>
-      <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3" ${n()}>${specs.map(([k, t, v]) => `<div class="spec"><dt class="flex items-center gap-1.5">${icon(k)}${esc(t)}</dt><dd class="tnum">${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-      ${c.features?.length ? `<h3 class="mt-10 text-[1.05rem] text-navy-900" ${n()}>Features and extras</h3>
-      <ul class="mt-4 flex flex-wrap gap-2" ${n()}>${c.features.map((f) => `<li class="rounded-full bg-paper-50 px-3.5 py-1.5 text-[15px] text-ink ring-1 ring-inset ring-ink/10">${esc(f)}</li>`).join('')}</ul>` : ''}
-      ${c.workCarriedOut?.length ? `<div class="mt-10 rounded-[22px] bg-navy-900 p-6 text-white md:p-7" ${n()}>
+      ${specs.length ? `<h3 class="mt-10 text-[1.05rem]" ${n()}>Specification</h3>
+      <dl class="mt-3 grid grid-cols-2 gap-x-6 sm:grid-cols-3" ${n()}>${specs.map(([k, t, v]) => `<div class="spec"><dt class="flex items-center gap-1.5">${icon(k)}${esc(t)}</dt><dd class="tnum">${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+      ${c.features?.length ? `<h3 class="mt-10 text-[1.05rem]" ${n()}>Features and extras</h3>
+      <ul class="mt-4 flex flex-wrap gap-2" ${n()}>${c.features.map((f) => `<li class="border border-line px-3 py-1.5 text-[15px] text-ink">${esc(f)}</li>`).join('')}</ul>` : ''}
+      ${c.workCarriedOut?.length ? `<div class="on-dark mt-10 rounded-[6px] bg-ink p-6 text-white md:p-7" ${n()}>
         <h3 class="text-[1.05rem]">Work carried out</h3>
-        <p class="mt-1.5 text-[15px] text-steel">Done in our workshop before sale.</p>
+        <p class="mt-1.5 text-[15px] text-white/60">Done in our workshop before sale.</p>
         <ul class="mt-5 grid gap-x-6 gap-y-2.5 text-[15.5px] text-white/90 ${c.workCarriedOut.length > 5 ? 'md:grid-cols-2' : ''}">${c.workCarriedOut.map((w) => `<li class="tick">${esc(w)}</li>`).join('')}</ul>
       </div>` : ''}
-      ${c.notes ? `<p class="mt-8 rounded-2xl border border-dashed border-ink/20 px-5 py-4 text-[15.5px] leading-relaxed text-ink-soft" ${n()}>${esc(c.notes)}</p>` : ''}
-      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-ink/10 pt-6 text-[15px] font-semibold text-navy-900" ${n()}>
-        <button type="button" class="inline-flex items-center gap-2" data-share><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="link-u">Share this car</span></button>
-        <a href="${TEL}" class="inline-flex items-center gap-2 tnum"><span class="link-u">${PHONE}</span></a>
+      ${c.notes ? `<p class="mt-8 border-l-2 border-blue pl-5 text-[15.5px] leading-relaxed text-ink-soft" ${n()}>${esc(c.notes)}</p>` : ''}
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-6 text-[15px] font-semibold" ${n()}>
+        <button type="button" class="inline-flex items-center gap-2" data-share><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="hover:underline">Share this car</span></button>
+        <a href="${TEL}" class="inline-flex items-center gap-2 tnum"><span class="hover:underline">${PHONE}</span></a>
       </div>
-      ${others.length ? `<h3 class="mt-12 text-[1.05rem] text-navy-900" ${n()}>More cars in stock</h3>
+      ${others.length ? `<h3 class="mt-12 text-[1.05rem]" ${n()}>More cars in stock</h3>
       <div class="mt-4 grid gap-3" ${n()}>${others.map((o) => `
-        <a href="${BASE}?car=${encodeURIComponent(o.slug)}" data-car="${esc(o.slug)}" class="group flex items-center gap-4 rounded-2xl bg-paper-50 p-2.5 pr-4 ring-1 ring-ink/10 transition hover:ring-navy-900">
-          <img src="${esc(img(o.photos[0], 220, 165))}" width="110" height="82" alt="" loading="lazy" class="h-[66px] w-[88px] shrink-0 rounded-xl object-cover">
+        <a href="${BASE}?car=${encodeURIComponent(o.slug)}" data-car="${esc(o.slug)}" class="group flex items-center gap-4 rounded-[6px] border border-line p-2.5 pr-4 transition-colors hover:border-ink">
+          <img src="${esc(img(o.photos[0], 220, 165))}" width="110" height="82" alt="" loading="lazy" class="h-[66px] w-[88px] shrink-0 rounded-[3px] object-cover">
           <span class="min-w-0 flex-1"><span class="block truncate font-semibold text-ink">${esc(o.title)}</span><span class="block text-sm text-ink-soft tnum">${esc([o.year, miles(o.mileage)].filter(Boolean).join(' · '))}</span></span>
-          <span class="font-display font-semibold text-navy-900 tnum">${esc(money(o.price))}</span>
+          <span class="font-semibold tnum">${esc(money(o.price))}</span>
         </a>`).join('')}</div>` : ''}
     </div>
   </div>`;
