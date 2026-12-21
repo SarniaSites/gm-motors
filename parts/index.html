@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
   <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="../assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=9">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -89,7 +89,7 @@
           <p class="lede mt-5" data-reveal style="--d:.06s">We supply parts to keep commercial vehicles moving, for vans, trucks and trailers. Here's a small selection of what we can get.</p>
           <a href="#book" class="btn btn-dark mt-8" data-reveal>Send a parts enquiry <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <ul class="grid gap-x-8 text-[16.5px] sm:grid-cols-2" data-reveal style="--d:.08s">
+        <ul class="grid gap-x-8 text-[16.5px] sm:grid-cols-2" data-reveal style="--d:.08s" data-cms-list="partsList">
           <li class="tick border-b border-line py-3.5">Brake discs and pads</li><li class="tick border-b border-line py-3.5">Oil, air and fuel filters</li><li class="tick border-b border-line py-3.5">Air bags</li><li class="tick border-b border-line py-3.5">ABS sensors</li><li class="tick border-b border-line py-3.5">Control arms</li><li class="tick border-b border-line py-3.5">Engine mounts</li><li class="tick border-b border-line py-3.5">Thermostats</li><li class="tick border-b border-line py-3.5">Mirrors and door handles</li><li class="tick border-b border-line py-3.5">Bulbs and work lamps</li><li class="tick border-b border-line py-3.5">Ratchet straps and tie-downs</li><li class="tick border-b border-line py-3.5">Gear selectors and foot valves</li><li class="tick border-b border-line py-3.5">Door sliders and spring locks</li><li class="tick border-b border-line py-3.5">Under-chassis ladders</li><li class="tick border-b border-line py-3.5">Electric window switches</li>
         </ul>
       </div>
@@ -185,7 +185,10 @@
           </ul>
         </div>
       </div>
-      <p class="pt-7 text-[13px] text-white/45">© <span data-year>2026</span> GM Motors. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-7">
+        <p class="text-[13px] text-white/45">© <span data-year>2026</span> GM Motors. All rights reserved.</p>
+        <a href="https://sarniasites.com" target="_blank" rel="noopener" class="built-by"><img src="../images/brand/sarnia-sites.png" width="18" height="18" alt="" loading="lazy">Built by Sarnia Sites</a>
+      </div>
     </div>
   </footer>
   <div class="actionbar xl:hidden" data-actionbar>
@@ -193,6 +196,6 @@
     <a href="#book" class="text-ink">Parts enquiry</a>
   </div>
   <div class="toast" role="status" aria-live="polite" data-toast></div>
-  <script type="module" src="../assets/js/main.js?v=8"></script>
+  <script type="module" src="../assets/js/cms.js?v=9"></script>
 </body>
 </html>

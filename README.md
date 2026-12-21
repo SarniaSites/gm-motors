@@ -59,6 +59,15 @@ Font: **Mona Sans** (variable, headings set slightly wide at 108%). The logo was
 - `npm run cars` fetches the latest stock, rebuilds every page with it (for Google) and builds the CSS. On Cloudflare Pages set the build command to `npm install && npm run cars`, output = repo root, then add a Sanity webhook (manage.sanity.io → API → Webhooks, on create/update/delete of `car`) pointing at a Pages deploy hook. Batch edits are fine: 500 builds a month is plenty.
 - Keep it free: Sanity's free plan has a 10,000 document limit and every photo counts. Delete sold cars (and their photos in Media) after a few weeks.
 
+## What Mike can edit in the Studio (https://gmmotors.sanity.studio)
+
+- **Cars**: stock, photos, prices, specs (as before)
+- **Valet package**: one per package. Name, "from" price, description, the line above the list ("Everything in Bronze, plus"), what's included, and the order. The "Four packages from £45" lines on the site update from these automatically.
+- **Review**: one per review. Tick "Show as the big blue review" for the one to feature.
+- **Website settings**: servicing "from" price, its note and what a service includes, the parts list, Mike's quote (home and About), the About heading and paragraphs, and the sponsorship text.
+
+How it updates: the HTML is pre-rendered from `data/content.json` (and `data/cars.json`), and `assets/js/cms.js` fetches the latest published content from Sanity on every page load and swaps it in, so edits show straight away on GitHub Pages. On Cloudflare Pages, `npm run cars` re-fetches both files at build time so the HTML is fresh for Google too. The shared templates are in `assets/js/content.js`.
+
 ## Editing
 
 - Text, prices, packages, opening hours: `src/site.mjs`, then `npm install` (once) and `npm run all`. Opening hours also live in `assets/js/main.js` ("Open now") and the JSON-LD in `scripts/build-pages.mjs`.

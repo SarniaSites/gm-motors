@@ -14,6 +14,12 @@ for (const f of (await readdir('images/work')).filter((f) => f.endsWith('.webp')
 }
 Object.values(IMG).forEach((a) => a.sort((x, y) => x[1] - y[1]));
 globalThis.IMG = IMG;
+globalThis.CONTENT = JSON.parse(await readFile('data/content.json', 'utf8'));
+if (process.argv.includes('--fetch')) {
+  const { cmsUrl } = await import('../assets/js/content.js');
+  const res = await fetch(cmsUrl());
+  if (res.ok) { globalThis.CONTENT = (await res.json()).result; await writeFile('data/content.json', JSON.stringify(globalThis.CONTENT, null, 1)); }
+}
 const { default: pages, SITE } = await import('../src/site.mjs');
 
 let data;
