@@ -452,7 +452,7 @@ pages.push({ path: 'servicing/', active: 'servicing/', render: (r) => `${head({ 
 // Valeting
 const tiers = [
   ['Maintenance', '£45', 'Our most basic package, for anyone looking for a quick and cost-effective deep clean.', null, ['Wheels cleaned', 'Bodywork hand washed', 'Tyre walls cleaned', 'Wheel arches flushed', 'Door shuts and sills flushed', 'Grills, badges, filler cap area and window sills'], stock('sponge', { ratio: 4 / 3, sizes: '(min-width: 1024px) 45vw, 100vw', cls: 'aspect-[4/3] w-full object-cover' })],
-  ['Bronze', '£45', 'An affordable deep clean, inside and out.', 'Everything in Maintenance, plus', ['Bodywork washed using snow foam', 'Wheels dried and tyres dressed', 'Interior surfaces cleaned', 'Interior dusted and thoroughly vacuumed', 'Floor mats thoroughly cleaned', 'Interior glass cleaned', 'Professional air freshener and deodoriser'], stock('foamGrey', { ratio: 4 / 3, fy: 0.45, sizes: '(min-width: 1024px) 45vw, 100vw', cls: 'aspect-[4/3] w-full object-cover' })],
+  ['Bronze', '£45', 'An affordable deep clean, inside and out.', 'Everything in Maintenance, plus', ['Bodywork washed using snow foam', 'Wheels dried and tyres dressed', 'Interior surfaces cleaned', 'Interior dusted and thoroughly vacuumed', 'Floor mats thoroughly cleaned', 'Interior glass cleaned', 'Professional air freshener and deodoriser'], stock('dashBrush', { ratio: 4 / 3, fx: 0.6, sizes: '(min-width: 1024px) 45vw, 100vw', cls: 'aspect-[4/3] w-full object-cover' })],
   ['Silver', '£90', 'For vehicles that need a more extensive interior deep clean.', 'Everything in Bronze, plus', ['All leather areas thoroughly cleaned', 'Fabric seats thoroughly cleaned', 'Interior plastic surfaces dressed'], stock('dash', { ratio: 4 / 3, fx: 0.45, sizes: '(min-width: 1024px) 45vw, 100vw', cls: 'aspect-[4/3] w-full object-cover' })],
   ['Gold', '£190', 'A complete inside and out valet for a vehicle that needs extra attention on both the interior and exterior.', 'Everything in Silver, plus', ['Two-stage chemical decontamination', 'Carpets thoroughly cleaned', 'All exterior plastic trims dressed'], stock('polish', { ratio: 4 / 3, fx: 0.4, sizes: '(min-width: 1024px) 45vw, 100vw', cls: 'aspect-[4/3] w-full object-cover' })],
 ];
@@ -489,7 +489,7 @@ pages.push({ path: 'valeting/', active: 'valeting/', render: (r) => `${head({ r,
       </div>
     </section>
 
-    ${photoBand({ img: stock('wheel', { ratio: 16 / 9, fy: 0.55, alt: '' }), title: 'We come to you.', text: 'All valet options are mobile, so we can come to your home or work if that suits you better.', cta: `<a href="#book" class="btn btn-light">Book a valet ${ARR}</a><a href="${TEL}" class="btn btn-line-light">Call ${PHONE}</a>` })}
+    ${photoBand({ img: stock('foamGrey', { ratio: 16 / 9, fy: 0.5, alt: '' }), title: 'We come to you.', text: 'All valet options are mobile, so we can come to your home or work if that suits you better.', cta: `<a href="#book" class="btn btn-light">Book a valet ${ARR}</a><a href="${TEL}" class="btn btn-line-light">Call ${PHONE}</a>` })}
 
     ${form({ r, title: 'Book a valet', text: 'Pick a package and tell us where and when suits you. We\'ll get back to you to confirm, or call us to talk prices.', subject: 'Valet booking', reason: 'Package', options: ['Maintenance valet', 'Bronze valet', 'Silver valet', 'Gold valet', 'Not sure yet'], extra: vehicleFields('book') })}
   </main>
