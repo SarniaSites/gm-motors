@@ -3,7 +3,7 @@
 // The output is committed, so the site needs no build step to host, and small text edits can be made in the HTML.
 
 export const SITE = 'https://sarniasites.github.io/gm-motors/';
-export const V = '6'; // bump to refresh cached CSS/JS
+export const V = '7'; // bump to refresh cached CSS/JS
 const PHONE = '07781 129999', TEL = 'tel:+447781129999', EMAIL = 'info@gmmotors.gg';
 const FB = 'https://www.facebook.com/profile.php?id=100063549273335';
 const FORM = 'https://formsubmit.co/toby1@greggs.org'; // drafts post to the studio; switch to Mike's email at go-live
@@ -98,6 +98,7 @@ function header(r, active, solid = false) {
       <div class="flex items-center gap-1.5">
         <a href="${FB}" target="_blank" rel="noopener" class="grid h-11 w-11 place-items-center opacity-85 transition-opacity hover:opacity-100" aria-label="GM Motors on Facebook">${I.fb}</a>
         <a href="${TEL}" class="btn hdr-btn ml-1 hidden !min-h-[44px] !px-4 !text-[15px] sm:inline-flex">${I.phone}<span class="tnum">${PHONE}</span></a>
+        <a href="${TEL}" class="grid h-11 w-11 place-items-center sm:hidden" aria-label="Call ${PHONE}">${I.phone}</a>
         <button type="button" class="grid h-11 w-11 place-items-center xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open>${I.menu}</button>
       </div>
     </div>
@@ -121,13 +122,13 @@ function footer(r, bar = ['Cars in stock', `${r}cars/`], cta = true) {
     <div class="wrap relative">
       ${cta ? `<div class="mb-14 flex flex-wrap items-end justify-between gap-8 border-b border-white/10 pb-14">
         <div class="max-w-[40rem]">
-          <div class="kicker text-white/70" data-reveal>Get in touch</div>
-          <p class="band-title mt-5 !text-[clamp(2rem,1.3rem+2.6vw,3.25rem)]" data-lines>${lines(['Come and see us', 'at The Yard.'])}</p>
+          <div class="kicker text-white/70" data-reveal>Find us</div>
+          <p class="band-title mt-5 !text-[clamp(2rem,1.3rem+2.6vw,3.25rem)]" data-lines>${lines(['Unit 5, The Yard', 'Guernsey Press Complex'])}</p>
         </div>
         <div class="hero-btns" data-reveal style="--d:.1s"><a href="${TEL}" class="btn btn-blue">${I.phone} Call ${PHONE}</a><a href="${MAPS_DIR}" target="_blank" rel="noopener" class="btn btn-line-light">Get directions ${ARR}</a></div>
       </div>` : ''}
-      <div class="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-white/10 pb-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div class="col-span-2 lg:col-span-1">
           {{LOGO:h-[28px] w-auto}}
           <p class="mt-5 max-w-[22rem] text-[15px] leading-relaxed text-white/60">Used cars, servicing and repairs, mobile valeting and commercial parts at the Guernsey Press Complex, St Sampsons.</p>
           <a href="${FB}" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-white/85 hover:text-white">${I.fb} Facebook</a>
@@ -145,7 +146,7 @@ function footer(r, bar = ['Cars in stock', `${r}cars/`], cta = true) {
             <li><a class="hover:text-white" href="${r}contact/">Send a message</a></li>
           </ul>
         </div>
-        <div>
+        <div class="hidden md:block">
           <p class="text-sm font-semibold text-white/50">Pages</p>
           <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[15px] text-white/85 lg:grid-cols-1">
             ${NAV.map(([h, t]) => `<li><a class="hover:text-white" href="${r}${h}">${t}</a></li>`).join('')}
@@ -165,29 +166,20 @@ function footer(r, bar = ['Cars in stock', `${r}cars/`], cta = true) {
 /** Headline lines, each revealed from behind a mask. A trailing full stop turns blue. */
 const lines = (arr) => arr.map((l, i) => `<span class="ln"><span style="--i:${i}">${l.replace(/\.$/, '<i class="dot">.</i>')}</span></span>`).join(' ');
 
-/** The big photo hero used on every page */
-function bandHero({ img, kicker, title, text, buttons, home = false, facts = [], aside = '', after = '' }) {
+/** The big photo hero. Home is full screen; other pages are shorter and have no buttons. */
+function bandHero({ img, title, text, buttons = '', home = false }) {
   return `<section class="band band-hero${home ? ' is-home' : ''}">
       <div class="band-img zoom">${img}</div>
       ${home ? '{{GHOST:hero-ghost}}' : ''}
-      <div class="wrap relative pb-[calc(2.75rem+env(safe-area-inset-bottom))] pt-32 md:pb-14 ${home ? '!pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:!pb-28' : ''}">
-        <div class="flex items-end justify-between gap-10">
-          <div class="hero-in max-w-[46rem]">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2"><div class="kicker text-white/85">${kicker}</div><span class="status-chip" data-status-chip hidden><span class="status-dot"></span><span></span></span></div>
-            <h1 class="${home ? 'h1-hero' : 'h1'} mt-5">${Array.isArray(title) ? lines(title) : title}</h1>
-            <p class="mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed text-white/80 md:text-lg">${text}</p>
-            <div class="hero-btns mt-8">${buttons}</div>
-          </div>
-          ${aside}
+      <div class="wrap relative">
+        <div class="hero-in ${home ? 'max-w-[52rem]' : 'max-w-[44rem]'}">
+          <h1 class="${home ? 'h1-hero' : 'h1'}">${Array.isArray(title) ? lines(title) : title}</h1>
+          <p class="hero-sub">${text}</p>
+          ${buttons ? `<div class="hero-btns mt-8">${buttons}</div>` : ''}
         </div>
-        ${facts.length ? `<dl class="hero-facts mt-10 md:mt-12">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
       </div>
-      ${after}
     </section>`;
 }
-
-const MARQUEE = ['Used cars', 'Servicing from £129', 'Repairs and diagnostics', 'Mobile valeting from £45', 'Commercial parts', 'Cars, vans, trucks and motorhomes', 'Fleet and trade welcome'];
-const marquee = () => `<div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => `<span>${MARQUEE.map((m) => `${m}<i></i>`).join('')}</span>`).join('')}</div></div>`;
 
 /** "We fix. You drive." style band: photo behind, text on the left */
 function photoBand({ img, title, text, cta, id = '' }) {
@@ -236,7 +228,7 @@ function form({ r, id = 'book', title, text, subject, reason, options, extra = '
           <div class="field sm:col-span-2"><label for="${id}-message">Message</label><textarea id="${id}-message" name="message" required></textarea><p class="err">Please add a short message.</p></div>
           <div class="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
             <p class="text-sm text-ink-faint">We only use your details to reply to you.</p>
-            <button type="submit" class="btn btn-blue" data-submit>Send ${ARR}</button>
+            <button type="submit" class="btn btn-blue w-full sm:w-auto" data-submit>Send ${ARR}</button>
           </div>
         </form>
       </div>
@@ -246,13 +238,13 @@ function form({ r, id = 'book', title, text, subject, reason, options, extra = '
 const vehicleFields = (id) => `<div class="field"><label for="${id}-vehicle">Vehicle <span class="font-normal text-ink-faint">(make and model)</span></label><input id="${id}-vehicle" name="vehicle"></div>
           <div class="field"><label for="${id}-date">Preferred date <span class="font-normal text-ink-faint">(optional)</span></label><input id="${id}-date" name="preferred_date" type="date"></div>`;
 
-const reviews = (cls = '') => `<div class="grid gap-4 lg:grid-cols-[1.3fr_1fr] ${cls}">
+const reviews = (cls = '') => `<div class="reviews grid gap-4 lg:grid-cols-[1.3fr_1fr] ${cls}">
         <figure class="flex flex-col justify-between border border-line bg-white p-8 md:p-12" data-reveal>
           <span class="quote-mark" aria-hidden="true">“</span>
           <blockquote class="mt-6 text-[clamp(1.2rem,1rem+.7vw,1.5rem)] font-medium leading-[1.45] tracking-[-0.01em]">I am so impressed with GM Motors, excellent service and the most honest garage I've ever dealt with. I wanted to trade my car in for a cheaper one. Mike went above and beyond to find me a suitable car and made sure it was fully serviced before we did the switch.</blockquote>
           <figcaption class="mt-8 font-semibold">Julie O</figcaption>
         </figure>
-        <div class="grid gap-4">
+        <div class="contents lg:grid lg:gap-4">
           <figure class="flex flex-col border border-line bg-white p-7" data-reveal style="--d:.06s">
             <blockquote class="text-[16px] leading-relaxed text-ink-soft">Myself and my daughter bought another car from GM Motors today. Mike, you went above and beyond to help us out, from a full service to having the car in tip top condition before collection. I would highly recommend GM Motors to anyone looking for an excellent second hand vehicle and excellent service.</blockquote>
             <figcaption class="mt-5 font-semibold">Wendy B</figcaption>
@@ -284,16 +276,21 @@ const jobs = (r) => [
   ['motorhome', 'Motorhome clutch', 'New clutch, dual mass flywheel and master cylinder, ready for its next adventure.'],
 ].map(([img, t, d]) => `<figure class="job"><img src="${r}images/work/${img}-sm.webp" width="800" height="1000" alt="${t}" loading="lazy" decoding="async"><figcaption><p class="text-[1.05rem] font-semibold">${t}</p><p class="mt-1.5 text-[15px] leading-snug text-white/75">${d}</p></figcaption></figure>`).join('\n          ');
 
-const railHead = (name, title, text, extra = '') => sectionHead({ title, text, right: `<div class="flex items-center gap-2" data-reveal style="--d:.08s">
+const railHead = (name, title, text, extra = '') => sectionHead({ title, text, right: `<div class="hidden items-center gap-2 md:flex" data-reveal style="--d:.08s">
           <button type="button" class="sq-btn" aria-label="Previous" data-rail-prev="${name}">${I.left}</button>
           <button type="button" class="sq-btn" aria-label="Next" data-rail-next="${name}">${I.right}</button>${extra}
         </div>` });
+
+// Home hero: Unsplash photo (free licence) of a workshop with two-post lifts, stored in the Sanity project
+const HERO_ID = '847b58c62c340e9d790aa3c8efc126bbb0c4ccaa-2400x1600';
+const heroUrl = (w, h) => `${SANITY}${HERO_ID}.jpg?w=${w}${h ? `&h=${h}&fit=crop&crop=focalpoint&fp-x=0.62&fp-y=0.55` : ''}&auto=format&q=74`;
+const HERO_IMG = `<picture><source media="(max-width: 767px)" srcset="${heroUrl(600, 1100)} 600w, ${heroUrl(900, 1650)} 900w" sizes="100vw"><img src="${heroUrl(1600)}" srcset="${heroUrl(1200)} 1200w, ${heroUrl(1600)} 1600w, ${heroUrl(2400)} 2400w" sizes="100vw" width="2400" height="1600" alt="Cars on two-post lifts in a workshop" fetchpriority="high" decoding="async"></picture>`;
 
 /* ── Pages ───────────────────────────────────────────────────────────────── */
 const pages = [];
 
 // Home
-pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path: '', title: 'GM Motors | Used cars, servicing and valeting in Guernsey', desc: 'Used cars, servicing and repairs, mobile valeting and commercial parts at the Guernsey Press Complex, St Sampsons. Call 07781 129999.', preload: `<link rel="preload" as="image" href="images/work/hero-focus-md.webp" imagesrcset="images/work/hero-focus-sm.webp 800w, images/work/hero-focus-md.webp 1200w, images/work/hero-focus.webp 2000w" imagesizes="100vw" fetchpriority="high">` })}
+pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path: '', title: 'GM Motors | Used cars, servicing and valeting in Guernsey', desc: 'Used cars, servicing and repairs, mobile valeting and commercial parts at the Guernsey Press Complex, St Sampsons. Call 07781 129999.', preload: `<link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="${heroUrl(1200)} 1200w, ${heroUrl(1600)} 1600w, ${heroUrl(2400)} 2400w" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(max-width: 767px)" imagesrcset="${heroUrl(600, 1100)} 600w, ${heroUrl(900, 1650)} 900w" imagesizes="100vw" fetchpriority="high">` })}
   {{JSONLD}}
 </head>
 <body>
@@ -301,13 +298,10 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
   <main id="main">
     ${bandHero({
       home: true,
-      img: local(r, 'hero-focus', 'A red Ford Focus with the bonnet up in the GM Motors workshop', { eager: true, cls: 'object-[80%_50%] md:object-[60%_50%]' }),
-      kicker: 'St Sampsons, Guernsey',
+      img: HERO_IMG,
       title: ['Used cars.', 'Servicing.', 'Valeting.'],
-      text: 'Quality used cars and a full workshop at the Guernsey Press Complex. Cars, vans and trucks serviced and repaired, and valeting that comes to you.',
+      text: 'We sell used cars and service and repair cars, vans and trucks from Unit 5 on the Guernsey Press Complex. Valets can be done at your home or work.',
       buttons: `<a href="cars/" class="btn btn-blue">See the cars ${ARR}</a><a href="servicing/#book" class="btn btn-line-light">Book a service</a>`,
-      aside: `<div class="hero-aside hidden lg:block">{{HEROCAR}}</div>`,
-      after: marquee(),
     })}
 
     <section class="section overflow-hidden" aria-labelledby="stock-title">
@@ -319,7 +313,7 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
 <!--cars:featured:start-->
 <!--cars:featured:end-->
         </div>
-        <div class="wrap"><div class="rail-progress" data-rail-progress="cars"><span></span></div></div>
+        <div class="wrap"><div class="rail-progress" data-rail-progress="cars"><span></span></div><a href="cars/" class="btn btn-dark mt-6 w-full md:hidden">See all cars <span class="tnum" data-stock-count></span></a></div>
       </div>
     </section>
 
@@ -327,9 +321,9 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
       {{GHOST:navy-ghost}}
       <div class="wrap relative grid gap-12 py-[clamp(4.5rem,9vw,8rem)] lg:grid-cols-[0.9fr_1.2fr] lg:items-end lg:gap-16">
         <div>
-          <div class="kicker text-white/75" data-reveal>Why GM Motors</div>
-          <h2 class="band-title mt-5 !text-[clamp(2rem,1.3rem+2.4vw,3.4rem)]" data-lines>${lines(['Reliable service.', 'Honest advice.', 'Great results.'])}</h2>
-          <p class="mt-6 max-w-[30rem] text-lg text-white/70" data-reveal style="--d:.15s">That's Mike's aim for every customer, whether you're buying a car, booking a service or ordering a part.</p>
+          <div class="kicker text-white/75" data-reveal>In Mike's words</div>
+          <blockquote class="band-quote mt-5" data-reveal style="--d:.06s">“Our aim is simple: reliable service, honest advice and great results for every customer.”</blockquote>
+          <p class="mt-5 text-[15px] text-white/60" data-reveal style="--d:.12s">Mike, GM Motors</p>
         </div>
         <dl class="stats">
           <div data-reveal><dt>Years servicing and repairing</dt><dd><span data-count-to="20">20</span>+</dd></div>
@@ -341,7 +335,7 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
 
     <section class="section overflow-hidden" aria-labelledby="services-title">
       <div class="wrap">
-        ${sectionHead({ kicker: 'What we do', title: '<span id="services-title">Everything your vehicle needs, in one place</span>', text: 'Whether it needs a deep clean, routine maintenance, repairs or commercial parts, or you\'re looking for your next car.' })}
+        ${sectionHead({ kicker: 'What we do', title: '<span id="services-title">Sales, servicing, valeting and parts</span>' })}
         <div class="tiles mt-10 md:grid md:grid-cols-12 md:gap-4" data-tiles>
           ${[
             ['servicing/', local(r, 'servicing', 'Jaguar on the ramp in the GM Motors workshop', { sizes: '(min-width: 768px) 58vw, 100vw' }), 'Servicing and repairs', 'Servicing from £129. Cars, vans, trucks and motorhomes.', 'md:col-span-7 md:min-h-[460px]'],
@@ -353,7 +347,7 @@ pages.push({ path: '', active: '', cars: true, render: (r) => `${head({ r, path:
       </div>
     </section>
 
-    ${photoBand({ img: local(r, 'workshop', '', { w: 2000, h: 1125 }), title: 'We fix. You drive.', text: 'No vehicle too big, no job too hard. Servicing, diagnostics and repairs for cars, vans, trucks and motorhomes.', cta: `<a href="servicing/" class="btn btn-light">Servicing and repairs ${ARR}</a><a href="${TEL}" class="btn btn-line-light">Call ${PHONE}</a>` })}
+    ${photoBand({ img: local(r, 'workshop', '', { w: 2000, h: 1125 }), title: 'Servicing from £129', text: 'An oil and filter change with a full health check. We also do diagnostics and repairs on cars, vans, trucks and motorhomes.', cta: `<a href="servicing/" class="btn btn-light">Servicing and repairs ${ARR}</a><a href="${TEL}" class="btn btn-line-light">Call ${PHONE}</a>` })}
 
     <section class="section">
       <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -405,11 +399,8 @@ pages.push({ path: 'servicing/', active: 'servicing/', render: (r) => `${head({ 
   <main id="main">
     ${bandHero({
       img: local(r, 'workshop', 'A Land Rover Discovery on the lift in the GM Motors workshop', { eager: true, w: 2000, h: 1125 }),
-      kicker: 'Servicing and repairs',
-      title: ['We fix.', 'You drive.'],
-      facts: [['Servicing from', '£129'], ['Turnaround', 'Same-day service available'], ['We work on', 'Cars, vans, trucks and motorhomes']],
-      text: 'Servicing, diagnostics and repairs for cars, vans, trucks and motorhomes. Over 20 years of experience with most makes and models.',
-      buttons: `<a href="#book" class="btn btn-blue">Book a service ${ARR}</a><a href="${TEL}" class="btn btn-line-light">Call ${PHONE}</a>`,
+      title: 'Servicing and repairs',
+      text: 'Servicing, diagnostics and repairs for cars, vans, trucks and motorhomes, with over 20 years of experience behind it.',
     })}
 
     <section class="section">
@@ -454,7 +445,7 @@ pages.push({ path: 'servicing/', active: 'servicing/', render: (r) => `${head({ 
         <div class="overflow-hidden rounded-[6px] lg:order-2" data-reveal-img>${local(r, 'truck-lift', 'A removals lorry up on the lift in the workshop', { sizes: '(min-width: 1024px) 50vw, 100vw', cls: 'aspect-[4/3] w-full object-cover' })}</div>
         <div>
           <p class="kicker text-blue" data-reveal>Commercial and fleet</p>
-          <h2 class="h2 mt-4" data-reveal>No vehicle too big</h2>
+          <h2 class="h2 mt-4" data-reveal>Vans, trucks and fleet vehicles</h2>
           <p class="lede mt-5" data-reveal style="--d:.06s">Vans, trucks, motorhomes and caravans, private and business. We know how important it is for local businesses to keep moving, so we aim for a quick turnaround where we can.</p>
           <ul class="mt-8 space-y-3 text-[17px]" data-reveal style="--d:.1s">
             <li class="tick">Fleet discounts and trade welcome</li>
@@ -496,16 +487,13 @@ pages.push({ path: 'valeting/', active: 'valeting/', render: (r) => `${head({ r,
   <main id="main">
     ${bandHero({
       img: stock('foam', { ratio: 16 / 9, fy: 0.4, eager: true, alt: 'A black car covered in snow foam' }),
-      kicker: 'Valeting',
-      title: ['Mobile valeting.', 'From £45.'],
-      facts: [['Packages', 'Maintenance, Bronze, Silver, Gold'], ['Where', 'We come to you'], ['Experience', '7+ years']],
-      text: 'Over 7 years in the valeting industry. From a basic wash and dry to a full gold valet, and every package can come to you.',
-      buttons: `<a href="#book" class="btn btn-blue">Book a valet ${ARR}</a><a href="#packages" class="btn btn-line-light">See the packages</a>`,
+      title: 'Mobile car valeting',
+      text: 'Four valet packages from £45. Every valet is mobile, so we can come to your home or work.',
     })}
 
     <section class="section" id="packages">
       <div class="wrap">
-        ${sectionHead({ kicker: 'Packages', title: 'Four packages, one standard', text: 'Each package builds on the one before. We can also tailor a package to suit you, so give us a call to talk it through.' })}
+        ${sectionHead({ kicker: 'Packages', title: 'Valet packages and prices', text: 'Each package includes everything in the one before. If you want something different, call us and we can tailor one.' })}
         <div class="mt-14 space-y-[clamp(3.5rem,7vw,6rem)]">
           ${tiers.map(([n, p, d, plus, inc, img], i) => `<article class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div class="overflow-hidden rounded-[6px] ${i % 2 ? 'lg:order-2' : ''}" data-reveal-img>${img}</div>
@@ -523,7 +511,7 @@ pages.push({ path: 'valeting/', active: 'valeting/', render: (r) => `${head({ r,
       </div>
     </section>
 
-    ${photoBand({ img: stock('foamGrey', { ratio: 16 / 9, fy: 0.5, alt: '' }), title: 'We come to you.', text: 'All valet options are mobile, so we can come to your home or work if that suits you better.', cta: `<a href="#book" class="btn btn-light">Book a valet ${ARR}</a><a href="${TEL}" class="btn btn-line-light">Call ${PHONE}</a>` })}
+    ${photoBand({ img: stock('foamGrey', { ratio: 16 / 9, fy: 0.5, alt: '' }), title: 'Valets at your home or work', text: 'All four packages are mobile. Tell us where the car will be and we bring everything with us.', cta: `<a href="#book" class="btn btn-light">Book a valet ${ARR}</a><a href="${TEL}" class="btn btn-line-light">Call ${PHONE}</a>` })}
 
     ${form({ r, title: 'Book a valet', text: 'Pick a package and tell us where and when suits you. We\'ll get back to you to confirm, or call us to talk prices.', subject: 'Valet booking', reason: 'Package', options: ['Maintenance valet', 'Bronze valet', 'Silver valet', 'Gold valet', 'Not sure yet'], extra: vehicleFields('book') })}
   </main>
@@ -540,18 +528,15 @@ pages.push({ path: 'parts/', active: 'parts/', render: (r) => `${head({ r, path:
   <main id="main">
     ${bandHero({
       img: local(r, 'parts-hero', 'Commercial vehicle parts laid out on the workshop floor', { eager: true, w: 2000, h: 1125 }),
-      kicker: 'Commercial parts',
-      title: ['Light and heavy', 'commercial parts.'],
-      facts: [['Parts and products', '25,000+'], ['Supplied with', '3G Truck & Trailer Parts'], ['Customers', 'Fleet and trade welcome']],
-      text: 'Supplied with our friends at 3G Truck & Trailer Parts. Access to over 25,000 parts and products, both genuine and 3G\'s own brand.',
-      buttons: `<a href="#book" class="btn btn-blue">Ask about a part ${ARR}</a><a href="mailto:${EMAIL}?subject=Parts%20catalogue" class="btn btn-line-light">Request a catalogue</a>`,
+      title: 'Commercial vehicle parts',
+      text: 'Parts for vans, trucks and trailers through 3G Truck &amp; Trailer Parts. Over 25,000 parts and products, genuine and 3G’s own brand.',
     })}
 
     <section class="section">
       <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           <p class="kicker text-blue" data-reveal>What we can supply</p>
-          <h2 class="h2 mt-4" data-reveal>If you need a part, just ask</h2>
+          <h2 class="h2 mt-4" data-reveal>Parts we can supply</h2>
           <p class="lede mt-5" data-reveal style="--d:.06s">We supply parts to keep commercial vehicles moving, for vans, trucks and trailers. Here's a small selection of what we can get.</p>
           <a href="#book" class="btn btn-dark mt-8" data-reveal>Send a parts enquiry ${ARR}</a>
         </div>
@@ -569,7 +554,7 @@ pages.push({ path: 'parts/', active: 'parts/', render: (r) => `${head({ r, path:
 
     <section class="section bg-coal text-white on-dark">
       <div class="wrap">
-        ${sectionHead({ kicker: 'How it works', title: 'Three steps to the part you need', dark: true })}
+        ${sectionHead({ kicker: 'Ordering', title: 'How ordering a part works', dark: true })}
         <ol class="mt-10 border-t border-white/25">
           ${[['Tell us what you need', 'Call, email or send the form with the part, or the vehicle it\'s for.'], ['We order it in', 'We source it through 3G, genuine or their own brand.'], ['Collect or fit', 'Pick it up from Unit 5, or book your vehicle in and we\'ll fit it.']].map(([t, d], i) => `<li class="grid gap-2 border-b border-white/15 py-6 md:grid-cols-[5rem_1fr_1.3fr] md:items-baseline md:gap-8" data-reveal style="--d:${i * 0.06}s"><span class="text-[15px] font-semibold text-blue-light tnum">0${i + 1}</span><h3 class="text-[1.35rem] font-semibold tracking-[-0.02em]">${t}</h3><p class="text-white/65">${d}</p></li>`).join('')}
         </ol>
@@ -591,17 +576,14 @@ pages.push({ path: 'about/', active: 'about/', render: (r) => `${head({ r, path:
   <main id="main">
     ${bandHero({
       img: local(r, 'van', 'The GM Motors van outside Unit 5 at the Guernsey Press Complex', { eager: true, w: 1600, h: 1200, cls: 'object-[50%_60%]' }),
-      kicker: 'About us',
-      title: ['A local garage,', 'run by Mike.'],
-      facts: [['Servicing and repairs', '20+ years'], ['Valeting', '7+ years'], ['Find us', 'The Yard, St Sampsons']],
-      text: 'GM Motors is a used car dealer and workshop at Unit 5, The Yard, on the Guernsey Press Complex in St Sampsons.',
-      buttons: `<a href="../contact/" class="btn btn-blue">Get in touch ${ARR}</a><a href="../cars/" class="btn btn-line-light">See our cars</a>`,
+      title: 'About GM Motors',
+      text: 'A used car dealer and workshop at Unit 5, The Yard, on the Guernsey Press Complex in St Sampsons, run by Mike.',
     })}
 
     <section class="section">
       <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
-          <h2 class="h2" data-reveal>Sales, servicing and repairs, valeting and parts, all in one place</h2>
+          <h2 class="h2" data-reveal>What GM Motors does</h2>
           <div class="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft" data-reveal style="--d:.06s">
             <p>We sell quality used cars, each prepared in our own workshop before it goes on sale. The same workshop services and repairs everything from a little Fiat 500 to a Land Rover Discovery, and vans, trucks and motorhomes too, with over 20 years of experience behind it.</p>
             <p>We've spent over 7 years in the valeting industry, and every valet can come to you. And through our friends at 3G Truck &amp; Trailer Parts, we can get hold of over 25,000 commercial vehicle parts.</p>
@@ -633,8 +615,8 @@ pages.push({ path: 'about/', active: 'about/', render: (r) => `${head({ r, path:
         <div class="overflow-hidden rounded-[6px]" data-reveal-img>${local(r, 'racing', 'A sponsored race car on a Guernsey hill climb', { sizes: '(min-width: 1024px) 50vw, 100vw', cls: 'aspect-[4/3] w-full object-cover' })}</div>
         <div>
           <p class="kicker text-blue" data-reveal>Local</p>
-          <h2 class="h2 mt-4" data-reveal>Supporting the island</h2>
-          <p class="lede mt-5" data-reveal style="--d:.06s">We're proud to back local events and people. We sponsor a local racer through the season, and we sponsor our own race, the GM Motors Grand Prix, at the Lions Club of Guernsey Donkey Derby, with all the money raised going to the Lions' work in the community.</p>
+          <h2 class="h2 mt-4" data-reveal>Local sponsorship</h2>
+          <p class="lede mt-5" data-reveal style="--d:.06s">We sponsor a local racer through the season, and we sponsor our own race, the GM Motors Grand Prix, at the Lions Club of Guernsey Donkey Derby, with all the money raised going to the Lions' work in the community.</p>
         </div>
       </div>
     </section>
